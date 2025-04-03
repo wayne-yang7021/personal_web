@@ -1,0 +1,49 @@
+/* Import Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add global custom styles here */
+body {
+  /* Apply the dark background color and light text color globally */
+  @apply bg-dark-bg text-light-text antialiased;
+  /* Optional: Apply the dark gradient defined in tailwind.config.js */
+  /* background-image: theme('backgroundImage.dark-gradient'); */
+  /* Ensure gradient covers the whole page */
+  /* min-height: 100vh; */
+
+  /* Optional: Add a subtle texture overlay */
+  /* position: relative; */ /* Needed for pseudo-element positioning */
+}
+
+/* body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: theme('backgroundImage.subtle-dark-texture');
+  background-repeat: repeat;
+  opacity: 0.03; /* Adjust opacity
+  z-index: -1; /* Place behind content
+} */
+
+
+/* Style for section headings in dark mode */
+.section-heading {
+  /* Using the primary accent color for headings */
+  @apply text-3xl font-bold text-primary mb-8 text-center;
+}
+
+/* Style for project/experience cards in dark mode */
+.card {
+  /* Use dark card background, light text, subtle border */
+  @apply bg-dark-card text-medium-text rounded-lg shadow-lg p-6 transition-shadow duration-300 hover:shadow-xl border border-gray-700;
+  /* Note: Shadows are less prominent on dark backgrounds, borders help */
+}
+
+/* Animation utility class */
+.animated-section {
+    opacity: 0; /* Start hidden for animation */
+}
