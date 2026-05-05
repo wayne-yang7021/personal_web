@@ -1,59 +1,60 @@
 import React from 'react';
-// Import icons from lucide-react - Replaced 'Tool' with 'Wrench'
-import { Code, Database, Wrench, Terminal, Languages } from 'lucide-react';
+import { Code, Database, Wrench, Languages, Award } from 'lucide-react';
 
 const Skills = () => {
-  // Skills data categorized
   const skillsData = {
     technical: {
-      title: "Programming & Databases",
-      icon: <Code size={24} className="text-primary" />, // Icon for technical skills
-      items: ["C++", "Python", "Typescript", "JavaScript", "HTML", "Swift", "SQL", "PostgreSQL"]
+      title: "Programming & Tools",
+      icon: <Code size={28} className="text-primary group-hover:animate-pulse" />,
+      items: ["Python", "C++", "TypeScript", "JavaScript", "React", "Docker", "PostgreSQL"],
+      color: "from-blue-500/20 to-cyan-500/20"
     },
-    frameworks: {
-      title: "Frameworks & Tools",
-      // Use the imported Wrench icon here
-      icon: <Wrench size={24} className="text-primary" />,
-      items: ["Next.js", "React", "Tailwind CSS", "Flask", "Streamlit", "Scikit-learn", "Jupyter Notebook", "Github", "VSCode", "pgAdmin", "XCode", "AWS (Bedrock, Lambda)"]
+    aiCloud: {
+      title: "AI & Cloud",
+      icon: <Database size={28} className="text-secondary group-hover:animate-pulse" />,
+      items: ["LLM", "AWS (Bedrock, Lambda)", "GCP", "Azure"],
+      color: "from-indigo-500/20 to-purple-500/20"
     },
-    languages: {
-        title: "Languages",
-        icon: <Languages size={24} className="text-primary" />, // Icon for languages
-        items: ["Mandarin (Native)", "English (Fluent - TOEFL iBT: 94)"]
+    softSkills: {
+        title: "Soft Skills",
+        icon: <Wrench size={28} className="text-emerald-400 group-hover:animate-pulse" />,
+        items: ["Strong English communication", "Problem solving", "Team collaboration", "Ownership mindset"],
+        color: "from-emerald-500/20 to-teal-500/20"
     },
-    // Example of adding another category (e.g., Soft Skills)
-    // softSkills: {
-    //   title: "Professional Skills",
-    //   icon: <Users size={24} className="text-primary"/>, // Make sure to import Users if uncommented
-    //   items: ["Team Collaboration", "Problem Solving", "Leadership", "Project Management", "Communication"]
-    // }
+    certifications: {
+      title: "Certification",
+      icon: <Award size={28} className="text-amber-400 group-hover:animate-pulse" />,
+      items: ["Fundamentals and Practice of Deep Learning (NVIDIA)"],
+      color: "from-amber-500/20 to-orange-500/20"
+    }
   };
 
   return (
-    // Section container with padding and background color, marked for animation
-    <section id="skills" className="py-16 md:py-24 bg-light-bg animated-section">
+    <section id="skills" className="py-24 relative z-10">
       <div className="container mx-auto px-6">
-        {/* Section heading */}
-        <h2 className="section-heading">Skills</h2>
-        {/* Grid layout for skill categories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {/* Map through each skill category in skillsData */}
+        <h2 className="section-heading animated-section">Skills Arsenal</h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {Object.values(skillsData).map((category, index) => (
-            // Card for each skill category
-            <div key={index} className="card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              {/* Category title with icon */}
-              <div className="flex items-center mb-4">
-                {category.icon} {/* Display the category icon */}
-                <h3 className="text-xl font-semibold text-dark-text ml-3">{category.title}</h3>
+            <div 
+              key={index} 
+              className="card group animated-section flex flex-col h-full"
+              style={{ transitionDelay: `${index * 150}ms` }}
+            >
+              <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${category.color} opacity-50 group-hover:opacity-100 transition-opacity`}></div>
+              
+              <div className="flex items-center mb-6">
+                <div className="p-3 bg-white/5 rounded-xl border border-white/10 shadow-inner mr-4 group-hover:scale-110 transition-transform duration-300">
+                  {category.icon}
+                </div>
+                <h3 className="text-xl font-bold text-white tracking-wide">{category.title}</h3>
               </div>
-              {/* List of skills within the category */}
-              <ul className="flex flex-wrap gap-2">
-                {/* Map through each skill item in the category */}
+              
+              <ul className="flex flex-wrap gap-2.5 mt-auto">
                 {category.items.map((skill, skillIndex) => (
-                  // Individual skill tag
                   <li
                     key={skillIndex}
-                    className="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full"
+                    className="bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/50 text-light-text text-sm font-medium px-4 py-1.5 rounded-lg transition-all duration-300 cursor-default"
                   >
                     {skill}
                   </li>

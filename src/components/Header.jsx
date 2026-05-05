@@ -1,61 +1,64 @@
-import React, { useState } from 'react';
-import { Link } from 'react-scroll'; // For smooth scrolling
-import { Menu, X } from 'lucide-react'; // Icons for mobile menu
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-scroll';
+import { Menu, X } from 'lucide-react';
 
 const Header = () => {
-  const [isOpen, setIsOpen] = useState(false); // State for mobile menu
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Navigation links configuration
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const navLinks = [
     { to: 'hero', label: 'Home' },
     { to: 'about', label: 'About' },
     { to: 'skills', label: 'Skills' },
     { to: 'projects', label: 'Projects' },
     { to: 'experience', label: 'Experience' },
-    // { to: 'articles', label: 'Articles' }, // Uncomment when ready
     { to: 'contact', label: 'Contact' },
   ];
 
   return (
-    // Use a dark background for the header, light text
-    <header className="bg-dark-card shadow-md sticky top-0 z-50 border-b border-gray-700">
-      <nav className="container mx-auto px-6 py-3 flex justify-between items-center">
-        {/* Logo/Name - Use primary accent color */}
-        <div className="text-xl font-bold text-primary">
-          <Link to="hero" smooth={true} duration={500} className="cursor-pointer">
-            Tung Wei Yang
+    <header className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-dark-bg/80 backdrop-blur-md border-b border-white/10 shadow-lg' : 'bg-transparent'}`}>
+      <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+          <Link to="hero" smooth={true} duration={500} className="cursor-pointer tracking-wider">
+            TWY
           </Link>
         </div>
 
-        {/* Desktop Navigation - Use light text, primary for hover/active */}
-        <div className="hidden md:flex space-x-6">
+        <div className="hidden md:flex space-x-8 items-center">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               smooth={true}
               duration={500}
-              spy={true} // Highlights the link when the section is in view
-              activeClass="text-primary border-b-2 border-primary" // Style for active link
-              className="text-medium-text hover:text-light-text transition duration-300 cursor-pointer pb-1"
+              spy={true}
+              activeClass="text-primary font-semibold"
+              className="text-sm uppercase tracking-widest text-medium-text hover:text-white transition duration-300 cursor-pointer relative group"
             >
               {link.label}
+              <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
             </Link>
           ))}
         </div>
 
-        {/* Mobile Menu Button - Use light color for icon */}
         <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="text-light-text">
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="text-light-text hover:text-primary transition-colors">
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu (Dropdown) - Use dark background */}
       {isOpen && (
-        <div className="md:hidden bg-dark-card shadow-lg absolute top-full left-0 right-0 pb-3 border-t border-gray-700">
-          <ul className="flex flex-col items-center space-y-3">
+        <div className="md:hidden glass absolute top-full left-0 right-0 py-4 px-6 mt-2 mx-4 rounded-2xl animate-fade-in-up">
+          <ul className="flex flex-col space-y-4">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <Link
@@ -63,9 +66,9 @@ const Header = () => {
                   smooth={true}
                   duration={500}
                   spy={true}
-                  activeClass="text-primary font-semibold" // Active link style
-                  className="text-medium-text hover:text-light-text transition duration-300 cursor-pointer block px-4 py-2"
-                  onClick={() => setIsOpen(false)} // Close menu on click
+                  activeClass="text-primary font-semibold"
+                  className="text-medium-text hover:text-white transition duration-300 cursor-pointer block text-lg"
+                  onClick={() => setIsOpen(false)}
                 >
                   {link.label}
                 </Link>

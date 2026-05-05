@@ -1,44 +1,78 @@
 import React from 'react';
+import { BookOpen, GraduationCap } from 'lucide-react';
 
 const About = () => {
-  // Extracted from resume profile section
   const profileText = `
-    I am a junior at NTU majoring in Information Management, with a strong foundation in data analysis, full-stack
-    development, business management, and team organization. As a motivated and proactive learner, I actively seek
-    opportunities and challenges to grow. Both my academic background and practical experience have enhanced my
-    ability to handle complex projects, sharpening my technical expertise and problem-solving skills. With a
-    collaborative mindset and a strong sense of dedication, I am eager to contribute meaningfully to team success and
-    help achieve shared goals.
+    Senior at NTU majoring in Information Management, with experience in AI and full-stack development. Currently
+    exploring computer vision and interested in combining technology with management to create practical solutions.
+    Excited to further develop these skills and learn from the academic and innovative environment at ZHAW SML.
   `;
 
   const education = {
     university: "National Taiwan University",
-    degree: "BS in Information Management",
-    duration: "June 2022 - June 2026",
-    courses: "Web Development, Machine Learning, Data Structure, Algorithm, Business Management"
+    degree: "B.S. in Information Management",
+    duration: "June 2022 – June 2026",
+    courses: "Web Development, Machine Learning, Computer Vision, Cloud Native Development",
+    ta_title: "Teaching Assistant: Programming Design (IM1003, C++)",
+    ta_desc: "Led tutorial sessions, assisted students with debugging and coding assignments, and helped develop test cases and grade submissions."
   };
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-white animated-section">
+    <section id="about" className="py-24 relative z-10">
       <div className="container mx-auto px-6">
-        <h2 className="section-heading">About Me</h2>
-        <div className="max-w-4xl mx-auto text-center text-gray-700 space-y-6">
-          {/* Split profile text into paragraphs for better readability */}
-          {profileText.trim().split('\n').map((paragraph, index) => (
-            <p key={index} className="text-lg leading-relaxed">{paragraph.trim()}</p>
-          ))}
-        </div>
+        <h2 className="section-heading animated-section">About Me</h2>
+        
+        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          {/* Left: Intro */}
+          <div className="card animated-section">
+            <div className="flex items-center mb-6">
+              <div className="p-3 bg-primary/20 rounded-lg text-primary mr-4">
+                <BookOpen size={28} />
+              </div>
+              <h3 className="text-2xl font-bold text-white">Profile</h3>
+            </div>
+            <div className="space-y-4 text-medium-text">
+              {profileText.trim().split('\n').map((paragraph, index) => (
+                <p key={index} className="text-lg leading-relaxed">{paragraph.trim()}</p>
+              ))}
+            </div>
+          </div>
 
-        {/* Education Section */}
-        <div className="mt-12 pt-8 border-t border-gray-200 max-w-3xl mx-auto">
-          <h3 className="text-2xl font-semibold text-primary mb-6 text-center">Education</h3>
-          <div className="bg-blue-50 p-6 rounded-lg shadow-sm text-center md:text-left">
-            <p className="text-xl font-semibold text-dark-text">{education.university}</p>
-            <p className="text-lg text-gray-800">{education.degree}</p>
-            <p className="text-md text-gray-600 mb-2">{education.duration}</p>
-            <p className="text-md text-gray-600">
-              <span className="font-medium">Key Courses:</span> {education.courses}
-            </p>
+          {/* Right: Education & Highlights */}
+          <div className="space-y-8 animated-section" style={{ transitionDelay: '200ms' }}>
+            <div className="card border-primary/20 bg-gradient-to-br from-dark-card to-primary/5">
+              <div className="flex items-center mb-6">
+                <div className="p-3 bg-primary/20 rounded-lg text-primary mr-4">
+                  <GraduationCap size={28} />
+                </div>
+                <h3 className="text-2xl font-bold text-white">Education</h3>
+              </div>
+              
+              <div className="relative pl-6 border-l-2 border-primary/30 py-2">
+                <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-4 shadow-[0_0_10px_rgba(56,189,248,0.8)]"></div>
+                <h4 className="text-xl font-semibold text-white mb-1">{education.university}</h4>
+                <p className="text-primary font-medium mb-2">{education.degree}</p>
+                <p className="text-sm text-medium-text mb-4 bg-white/5 inline-block px-3 py-1 rounded-full">{education.duration}</p>
+                
+                <div className="mt-4 mb-4">
+                  <h5 className="text-sm font-semibold text-white/80 mb-2 uppercase tracking-wider">Courses Taken</h5>
+                  <div className="flex flex-wrap gap-2">
+                    {education.courses.split(', ').map((course, i) => (
+                      <span key={i} className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-light-text">
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t border-white/10 pt-4">
+                  <h5 className="text-sm font-semibold text-white/80 mb-2">{education.ta_title}</h5>
+                  <p className="text-sm text-medium-text leading-relaxed">
+                    {education.ta_desc}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

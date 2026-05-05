@@ -1,38 +1,34 @@
 import React from 'react';
-import { PenTool } from 'lucide-react'; // Icon
+import { PenTool, Sparkles } from 'lucide-react';
 
 const Articles = () => {
-  // This is a placeholder section. Replace with actual articles when available.
-  const hasArticles = false; // Set to true when you add articles
+  const hasArticles = false;
 
   return (
-    <section id="articles" className="py-16 md:py-24 bg-white animated-section">
+    <section id="articles" className="py-24 relative z-10">
       <div className="container mx-auto px-6 text-center">
-        <h2 className="section-heading">Articles & Writings</h2>
+        <h2 className="section-heading animated-section">Articles & Thoughts</h2>
 
         {hasArticles ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {/* Example Article Card Structure (Repeat for each article) */}
-            <div className="card text-left">
-              <img src="https://placehold.co/600x400/E2E8F0/1F2937?text=Article+Image" alt="Article Thumbnail" className="rounded-t-lg mb-4 w-full h-48 object-cover" />
-              <div className="p-1"> {/* Reduce padding if card already has it */}
-                  <h3 className="text-lg font-semibold text-primary mb-2">Article Title Placeholder</h3>
-                  <p className="text-gray-600 text-sm mb-3">A brief snippet or summary of the article goes here...</p>
-                  <span className="text-xs text-gray-400 block mb-3">Published on: Jan 1, 2025</span>
-                  <a href="#" className="text-primary hover:underline text-sm font-medium">Read More &rarr;</a>
-              </div>
-            </div>
-            {/* Add more article cards here */}
+            {/* Articles will go here */}
           </div>
         ) : (
-          // Placeholder message when no articles are present
-          <div className="max-w-2xl mx-auto text-center text-gray-600">
-             <PenTool size={48} className="mx-auto text-gray-400 mb-4" />
-            <p className="text-lg">
-              I'm planning to share insights and articles here soon. Stay tuned!
+          <div className="max-w-2xl mx-auto text-center animated-section glass rounded-3xl p-12 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity duration-700">
+              <Sparkles size={100} className="text-primary/30" />
+            </div>
+            
+            <div className="bg-dark-bg/50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:border-primary/50 transition-colors duration-500 shadow-[0_0_30px_rgba(56,189,248,0.2)]">
+              <PenTool size={40} className="text-primary group-hover:scale-110 transition-transform duration-500" />
+            </div>
+            
+            <h3 className="text-2xl font-bold text-white mb-4">Drafting Ideas...</h3>
+            <p className="text-medium-text text-lg mb-2">
+              I'm planning to share insights, tutorials, and my journey here soon.
             </p>
-            <p className="mt-2 text-sm">
-              In the meantime, feel free to check out my projects or get in touch.
+            <p className="text-sm text-light-text/60">
+              Stay tuned for technical deep dives and personal thoughts.
             </p>
           </div>
         )}
