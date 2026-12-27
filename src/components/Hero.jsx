@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link as ScrollLink } from 'react-scroll';
-import { Github, Linkedin, Mail, Download, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, Download, ChevronDown, User } from 'lucide-react';
 
 const Hero = () => {
-  const profilePicUrl = 'https://placehold.co/400x400/1e293b/38bdf8?text=Your+Photo';
-  const resumeUrl = '/resume.pdf';
+  // Put the files in public/ and set these to e.g. '/profile.jpg' and '/resume.pdf'.
+  // While null, a neutral portrait is shown and the resume button is hidden.
+  const profilePicUrl = null;
+  const resumeUrl = null;
   const githubUrl = 'https://github.com/wayne-yang7021';
   const linkedinUrl = 'https://linkedin.com/in/wayne-yang7021';
   const emailAddress = 'Wayne.yang7021@gmail.com';
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center pt-20 relative">
@@ -39,16 +42,18 @@ const Hero = () => {
             >
               Get In Touch
             </ScrollLink>
-            <a
-              href={resumeUrl}
-              download="Tung_Wei_Yang_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 inline-flex items-center justify-center w-full sm:w-auto"
-            >
-              <Download size={20} className="mr-2" />
-              Resume
-            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                download="Tung_Wei_Yang_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 inline-flex items-center justify-center w-full sm:w-auto"
+              >
+                <Download size={20} className="mr-2" />
+                Resume
+              </a>
+            )}
           </div>
 
           <div className="flex justify-center md:justify-start space-x-6">
@@ -67,12 +72,21 @@ const Hero = () => {
         <div className="md:w-2/5 flex justify-center animated-section" style={{ transitionDelay: '200ms' }}>
           <div className="relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
-            <img
-              src={profilePicUrl}
-              alt="Tung Wei Yang"
-              className="relative rounded-full w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover border-2 border-white/20 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
-              onError={(e) => { e.target.onerror = null; e.target.src='https://placehold.co/400x400/1e293b/38bdf8?text=Your+Photo'; }}
-            />
+            {profilePicUrl && !photoFailed ? (
+              <img
+                src={profilePicUrl}
+                alt="Tung Wei Yang"
+                className="relative rounded-full w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover border-2 border-white/20 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+                onError={() => setPhotoFailed(true)}
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="relative rounded-full w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center bg-slate-800 text-medium-text border-2 border-white/20 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+              >
+                <User className="w-1/2 h-1/2" strokeWidth={1} />
+              </div>
+            )}
           </div>
         </div>
       </div>
