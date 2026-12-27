@@ -5,7 +5,10 @@
 ## 專案現況
 
 - **Vite 5 + React 18 + Tailwind CSS 3，JavaScript（`.jsx`），單頁式網站。目前不是 Next.js**：Git 歷史中曾有 Next.js 版本，後來改回 Vite。未經使用者同意不要遷移框架。
-- 入口 `src/main.jsx` → `src/App.jsx`；各區塊在 `src/components/`。**所有關於使用者的事實文字集中在 `src/data/site.js`**（專案、經歷、聯絡方式、履歷路徑、筆記）。
+- 入口 `src/main.jsx` → `src/App.jsx`；各區塊在 `src/components/`。**所有關於使用者的事實文字集中在 `src/data/site.js`**（專案、經歷、學歷、聯絡方式、筆記），首頁與履歷頁共用。
+- 履歷頁：`resume.html` → `src/resume.jsx` → `src/components/Resume.jsx`，樣式在 `src/resume.css`（含列印版）。改動事實後要重新產生 `public/Tung-Wei-Yang-CV.pdf`：建置後用 Chromium 開啟 `resume.html`，以 `page.pdf({ preferCSSPageSize: true, printBackground: true })` 輸出，確認仍是兩頁。
+- 不要提交使用者上傳的原始履歷 PDF 或電話號碼（公開 Repository）。
+- 專案封面在 `public/projects/`，目前是暫用插圖；換照片時改 `site.js` 的 `cover`。
 - 設計概念「景深」：頁面由遠到近，越往下越近。色彩 token 是 `src/index.css` 開頭的 CSS 變數，`.is-depth` 是同一組 token 的深度圖配色；新增顏色時兩組都要給值。
 - 字型自行託管於 `public/fonts/`（Big Shoulders Display 900、Hanken Grotesk，拉丁字元）。
 - 捲動動畫集中在 `src/motion/ScrollMotion.jsx`（GSAP ScrollTrigger），首屏後才載入；載入失敗時頁面仍須完整可讀。

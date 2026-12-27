@@ -4,10 +4,10 @@ import { notes } from '../data/site';
 
 // In the order the pipeline runs.
 const STEPS = [
-  ['Detect', 'Object detection finds what is already in the picture.'],
-  ['Measure', 'Depth estimation (MiDaS) works out how far away each thing is.'],
-  ['Reason', 'A vision-language model reads the context of the scene.'],
-  ['Place', 'With a diffusion model, the pipeline predicts the best insertion point by context, occlusion and lighting.'],
+  ['Detect', 'YOLOv8 finds the objects in the scene, and SAM 2 separates each one from its background.'],
+  ['Measure', 'MiDaS estimates how far away everything is.'],
+  ['Reason', 'Guided by that map, a vision-language model determines where the product goes, and how large it should be.'],
+  ['Blend', 'Diffusion-based image editing blends the product into the scene. We tried this as a team.'],
 ];
 
 const Research = () => (
@@ -18,7 +18,7 @@ const Research = () => (
         <h2 className="approach">{notes.length ? 'Research & notes' : 'Research'}</h2>
         <div>
           <p className="lead">Where does a product belong in a picture?</p>
-          <p>At CHLab, National Taiwan University, I developed a visual product placement pipeline. It builds a structured description of a scene, then decides where a new object fits.</p>
+          <p>At CHLab, National Taiwan University, I developed ADSPA, an automated video product placement system. It looks for suitable places from semantic context, spatial layout and scene geometry. My advisor was Prof. Chih-Hung Peng.</p>
         </div>
       </div>
       <ol className="steps">

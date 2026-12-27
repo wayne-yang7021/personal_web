@@ -1,78 +1,179 @@
-// All copy that states a fact about Wayne lives here.
+// All copy that states a fact about Wayne lives here, for both the home page and the resume page.
+// Source: Wayne's CV of December 2026, plus the PDOGS dates he gave himself.
+// The phone number on the CV is left out on purpose: this repository is public.
 export const contact = {
-  email: 'Wayne.yang7021@gmail.com',
+  email: 'tungweiyang7021@gmail.com',
   github: 'https://github.com/wayne-yang7021',
-  linkedin: 'https://linkedin.com/in/wayne-yang7021',
+  linkedin: 'https://www.linkedin.com/in/tung-wei-yang-538786265',
 };
 
-// Put the PDF in public/ and set the path, for example '/resume.pdf'. The link stays hidden while this is null.
-export const resumeUrl = null;
-
-export const education = {
-  school: 'National Taiwan University',
-  degree: 'B.S. in Information Management',
-  duration: 'June 2022 to June 2026',
-  teaching:
-    'Teaching assistant for Programming Design (C++): led tutorials, helped students debug, wrote test cases and graded submissions.',
+export const resume = {
+  page: 'resume.html',
+  pdf: 'Tung-Wei-Yang-CV.pdf', // in public/, printed from the resume page (see CLAUDE.md)
 };
 
-export const experience = [
+export const education = [
   {
-    role: 'HR Tech Intern',
-    organization: 'HTC',
-    duration: 'July 2025 to May 2026',
+    school: 'National Taiwan University',
+    title: 'BBA in Information Management',
+    dates: 'Sep 2022 to Jun 2026',
     points: [
-      'Built and deployed a full-stack automated retrieval system on Microsoft Azure, cutting manual data search time by 50%.',
-      'Trained 30+ non-technical colleagues in Python, so they could analyse data on their own.',
+      'Overall GPA 3.61/4.3; last 60 credits GPA 3.74/4.3.',
+      'Relevant coursework: Cloud Native Application Development (A+), Computer Vision Practice with Deep Learning (A), Data Analysis and Machine Learning with Python (A), Data Structures and Advanced Program Design (A-).',
+      'Teaching assistant for Programming Design (C++): led tutorials for 60+ students, helped with debugging and assignments, and developed test cases for evaluation.',
     ],
   },
   {
-    role: 'Research Student',
-    organization: 'CHLab, National Taiwan University',
-    duration: 'January to December 2025',
-    points: ['Developed a visual product placement pipeline, described under Research.'],
+    school: 'Zurich University of Applied Sciences',
+    title: 'Exchange student',
+    dates: 'Feb 2026 to Jun 2026',
+    points: ['Financial Data Analytics, Economics, Blockchain.'],
+  },
+];
+
+// Newest first, by end date. `kind` picks the section on the resume page; `object` picks the drawing on the home page.
+export const experience = [
+  {
+    kind: 'work',
+    object: 'chat',
+    organization: 'HTC',
+    role: 'HR Tech Intern',
+    dates: 'Jul 2025 to May 2026',
+    points: [
+      'Developed and launched an AI chatbot with Microsoft Copilot Studio, opening HR policies and information to 1,000+ employees through Microsoft Teams.',
+      'Built and deployed a full-stack reporting system with Next.js, REST APIs and Microsoft Azure, connecting SharePoint and internal data sources. Reports went from hours to minutes.',
+      'Designed and taught Python courses for 30+ HR staff, so they can analyze data independently.',
+    ],
   },
   {
-    role: 'Software Engineering Intern',
-    organization: 'ASJade Technology',
-    duration: 'January to June 2025',
+    kind: 'work',
+    object: 'map',
+    organization: 'NTU Computer and Information Networking Center',
+    role: 'Software Development Assistant',
+    dates: 'Aug 2025 to Jan 2026',
     points: [
-      'Developed an LLM-powered assistant for EV charging station management: questions in natural language across 100+ sites, and 30% less monitoring time.',
-      'Demonstrated it at Computex, E-Mobility Taiwan and ACT Expo to 250+ visitors.',
+      'Developed a full-stack campus navigation system that combines interactive maps with a RAG-based local LLM chatbot.',
+      'Built the frontend with Next.js and Leaflet and the REST APIs with FastAPI, using campus location and facility data for map-based search.',
+    ],
+  },
+  {
+    kind: 'research',
+    object: 'camera',
+    organization: 'CHLab',
+    role: 'Undergraduate Research Student, National Taiwan University',
+    dates: 'Jan 2025 to Dec 2025',
+    advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
+    points: [
+      'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
+      'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
+      'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
+    ],
+  },
+  {
+    kind: 'work',
+    object: 'charger',
+    organization: 'ASJade Technology',
+    role: 'Software Engineering Intern',
+    dates: 'Jan 2025 to Jun 2025',
+    points: [
+      'Led a four-person intern team in developing EVision, a full-stack AI assistant for EV charging operators managing 100+ sites.',
+      'Trained a query classifier with over 90% accuracy on test data, connected a local LLM to charging station data, and built an interactive map that highlights stations mentioned in answers.',
+      'Demonstrated it at COMPUTEX, E-Mobility Taiwan and ACT Expo to 250+ visitors.',
+    ],
+  },
+  {
+    kind: 'project',
+    object: 'paper',
+    organization: 'PDOGS',
+    role: 'Frontend Developer, part-time',
+    dates: 'Jun 2023 to Sep 2023',
+    points: [
+      'Refactored PDOGS (Programming Grading System), a programming submission and grading platform used by 300+ NTU students.',
+      'Migrated the React frontend to Next.js with TypeScript to improve code structure and maintainability.',
     ],
   },
 ];
 
-export const tools =
-  'Python, C++, TypeScript, JavaScript, React, Docker, PostgreSQL, LLMs, AWS (Bedrock, Lambda), GCP and Azure.';
-export const certification = 'Fundamentals and Practice of Deep Learning, NVIDIA.';
-
+// `cover` is a file in public/. The current ones are temporary drawings: replace the file or the path with a photo.
 export const projects = [
   {
     title: 'NativeCloud-HR',
-    description:
-      'An access and attendance system for TSMC that tracks clock-in and clock-out events of 1000+ employees in real time. Kafka message queues keep the log stream reliable, and REST APIs apply role-based access control.',
-    tools: 'Go, Kafka, PostgreSQL, Docker, GCP',
+    cover: 'projects/nativecloud-hr.svg',
+    summary: 'Access and attendance, designed for 80,000 employees.',
+    tools: ['Go', 'Kafka', 'PostgreSQL', 'Docker', 'GCP', 'Grafana'],
+    points: [
+      'A cloud-native access and attendance system based on requirements gathered from TSMC engineers, designed to support 80,000 employees and process clock-in and clock-out events in real time.',
+      'A layered Go backend with REST APIs, role-based access control and PostgreSQL, containerized with Docker and deployed on GCP.',
+      'An event-driven architecture that uses Kafka to absorb spikes in clock-in requests, with Grafana for system monitoring.',
+    ],
     link: 'https://github.com/NativeCloud-HR',
   },
   {
     title: 'IMAZON',
-    description:
-      'An e-commerce platform inspired by Amazon, with product browsing, a shopping cart and user authentication.',
-    tools: 'TypeScript, Next.js, Tailwind CSS, PostgreSQL',
+    cover: 'projects/imazon.svg',
+    summary: 'An online shop inspired by Amazon.',
+    tools: ['TypeScript', 'Next.js', 'Tailwind CSS', 'PostgreSQL'],
+    points: [
+      'An e-commerce platform inspired by Amazon, with product browsing, shopping cart management and user authentication.',
+      'A responsive and user-friendly interface.',
+    ],
   },
   {
     title: 'Generative AI energy management',
-    description:
-      'A chatbot that helps ADVENTECH detect and manage electricity usage in buildings.',
-    tools: 'Python, Streamlit, AWS Bedrock, AWS Lambda',
+    cover: 'projects/energy.svg',
+    summary: 'A chatbot that watches how buildings use electricity.',
+    tools: ['Python', 'Streamlit', 'AWS Bedrock', 'AWS Lambda'],
+    points: ['A generative AI chatbot, built with AWS services, that helps ADVENTECH detect and manage electricity usage in buildings.'],
   },
   {
     title: 'Hate speech classification',
-    description:
-      'A machine learning platform that classifies and analyses hate speech in text with LinearSVC and Naive Bayes, behind an interactive web interface.',
-    tools: 'Python, Flask, scikit-learn',
+    cover: 'projects/hate-speech.svg',
+    summary: 'Machine learning that sorts harmful text from the rest.',
+    tools: ['Python', 'Flask', 'scikit-learn', 'HTML/CSS'],
+    points: [
+      'A machine learning platform (LinearSVC, Naive Bayes) that classifies and analyzes hate speech in text, to make online communities safer.',
+      'An interactive web interface for trying it.',
+    ],
   },
+];
+
+export const activities = [
+  {
+    kind: 'Leadership',
+    title: 'Public Relations Director',
+    organization: 'NTU Information Management Camp',
+    dates: 'Aug 2024 to Feb 2025',
+    points: ['Led a six-member public relations team and coordinated with 20+ companies to secure corporate partnerships and company visits for the camp.'],
+  },
+  {
+    kind: 'Leadership',
+    title: 'Chief Organizer',
+    organization: 'Information Management Night, National Taiwan University',
+    dates: 'Feb 2024 to Jun 2024',
+    points: ["Led the planning and execution of the department's annual performance for 400+ attendees, coordinating public relations, event operations and performance production."],
+  },
+  {
+    kind: 'Community',
+    title: 'Volunteer Python Instructor',
+    organization: 'NTU Rural Education Outreach Program',
+    dates: 'Sep 2024 to Nov 2024',
+    points: ['Taught introductory Python to 20 to 30 elementary school students in rural Taiwan, with hands-on lessons on fundamental programming concepts.'],
+  },
+  {
+    kind: 'Community',
+    title: 'International Companions for Learning',
+    organization: 'National Taiwan University',
+    dates: 'Feb 2023 to Jun 2023',
+    points: ['Worked with a Japanese international student to introduce Japanese culture to rural elementary school students, and visited their school for exchange activities.'],
+  },
+];
+
+export const skills = [
+  ['Programming', 'Python, C++, Go, TypeScript, JavaScript'],
+  ['Web and backend', 'Next.js, React, FastAPI, Node.js, REST APIs, PostgreSQL, Leaflet'],
+  ['AI and computer vision', 'PyTorch, YOLOv8, OpenCV, SAM 2, MiDaS, LLMs, RAG'],
+  ['Cloud and systems', 'Docker, Kafka, GCP, Azure, AWS, Grafana'],
+  ['Certification', 'NVIDIA Fundamentals and Practice of Deep Learning'],
 ];
 
 // Add { title, summary, url } entries here. The Notes list appears with the first one.

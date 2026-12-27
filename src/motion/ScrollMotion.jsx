@@ -59,8 +59,19 @@ const ScrollMotion = ({ scope }) => {
           });
         });
 
+        // In Experience, a hill moves back as the next one rises in front of it.
+        gsap.utils.toArray('.era').forEach((era, index, eras) => {
+          if (index === 0) return;
+          gsap.to(eras[index - 1].querySelector('.era-body'), {
+            scale: 0.9,
+            opacity: 0.15,
+            ease: 'none',
+            scrollTrigger: { trigger: era, start: 'top 80%', end: 'top 5%', scrub: true },
+          });
+        });
+
         // Each nearer ridge rises over the section behind it.
-        gsap.utils.toArray('.edge').forEach((edge) => {
+        gsap.utils.toArray('.band:not(#projects) > .edge').forEach((edge) => {
           gsap.from(edge, {
             scaleY: 0.35,
             ease: 'none',

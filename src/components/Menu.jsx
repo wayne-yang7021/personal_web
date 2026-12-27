@@ -1,7 +1,9 @@
 import React, { useRef } from 'react';
+import { resume } from '../data/site';
 
 const LINKS = [
   ['about', 'About'],
+  ['experience', 'Experience'],
   ['projects', 'Projects'],
   ['research', 'Research'],
   ['experiments', 'Experiments'],
@@ -23,6 +25,7 @@ const Menu = ({ isDepth, onToggleDepth }) => {
           {LINKS.map(([id, label]) => (
             <a key={id} href={`#${id}`} onClick={close}>{label}</a>
           ))}
+          <a href={resume.page}>Resume</a>
         </nav>
         <div className="menu-actions">
           <button type="button" className="button" aria-pressed={isDepth} onClick={onToggleDepth}>

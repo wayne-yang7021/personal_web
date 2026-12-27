@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import About from './components/About';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Research from './components/Research';
 import Experiments from './components/Experiments';
@@ -33,6 +34,7 @@ const App = () => {
       <main>
         <Hero isDepth={isDepth} onToggleDepth={toggleDepth} />
         <About />
+        <Experience />
         <Projects />
         <Research />
         <Experiments />

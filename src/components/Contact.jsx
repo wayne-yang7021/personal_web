@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import Ridge from './Ridge';
-import { contact } from '../data/site';
+import { contact, resume } from '../data/site';
 
 // Web3Forms emails each submission to the address its access key was created for.
 // The key is public by design (it ships in the browser bundle), so it is set at build time.
@@ -91,6 +91,7 @@ const Contact = () => {
             <p className="links">
               <a href={contact.github}>GitHub</a>
               <a href={contact.linkedin}>LinkedIn</a>
+              <a href={resume.page}>Resume</a>
             </p>
           </div>
 
