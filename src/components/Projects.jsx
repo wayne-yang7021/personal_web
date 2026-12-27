@@ -11,6 +11,33 @@ const Projects = () => {
       liveLink: null,
       color: "from-blue-500/10 to-cyan-500/10",
       accent: "text-cyan-400"
+    },
+    {
+      title: "IMAZON - E-commerce Website",
+      description: "Developed an E-commerce platform inspired by Amazon, featuring product browsing, shopping cart management, and user authentication. Implemented a responsive and user-friendly interface.",
+      tools: ["TypeScript", "Tailwind CSS", "PostgreSQL", "Next.js", "GitHub"],
+      githubLink: null,
+      liveLink: null,
+      color: "from-amber-500/10 to-orange-500/10",
+      accent: "text-amber-400"
+    },
+    {
+      title: "Generative AI Energy Management System",
+      description: "Developed a generative AI chatbot with AWS services (Bedrock, Lambda) to assist ADVENTECH in detecting and managing electricity usage for buildings.",
+      tools: ["Python", "Streamlit", "AWS Bedrock", "AWS Lambda"],
+      githubLink: null,
+      liveLink: null,
+      color: "from-emerald-500/10 to-teal-500/10",
+      accent: "text-emerald-400"
+    },
+    {
+      title: "Hate-Speech-Classification Platform",
+      description: "Developed a machine learning platform (LinearSVC, Naive Bayes) to classify and analyze hate speech in text, enhancing online community safety. Designed an interactive web interface.",
+      tools: ["Python", "Flask", "Scikit-learn", "HTML/CSS"],
+      githubLink: null,
+      liveLink: null,
+      color: "from-indigo-500/10 to-purple-500/10",
+      accent: "text-indigo-400"
     }
   ];
 
@@ -19,7 +46,7 @@ const Projects = () => {
       <div className="container mx-auto px-6">
         <h2 className="section-heading animated-section">Featured Projects</h2>
         
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {projectsData.map((project, index) => (
             <div 
               key={index} 
