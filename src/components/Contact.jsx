@@ -1,7 +1,56 @@
-import React from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Mail, Phone, MapPin, Github, Linkedin, Send, LoaderCircle, CircleCheck, CircleAlert } from 'lucide-react';
+
+// Web3Forms emails each submission to the address its access key was created for.
+// The key is public by design (it ships in the browser bundle), so it is set at build time.
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
+const REQUEST_TIMEOUT_MS = 15000;
+
+const ERROR_MESSAGES = {
+  notConfigured: "This form isn't set up yet, so your message was not sent.",
+  rateLimited: 'Too many messages were sent just now, so yours did not go through. Please try again in a few minutes.',
+  rejected: 'Your message could not be sent. Please try again.',
+  unconfirmed: "I couldn't confirm that your message was sent. Please check your connection and try again.",
+};
+
+// Resolves to null when the service confirms delivery, otherwise to a key of ERROR_MESSAGES.
+const sendMessage = async (fields) => {
+  if (!WEB3FORMS_ACCESS_KEY) return 'notConfigured';
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        ...fields,
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Website message from ${fields.name}`,
+      }),
+      signal: controller.signal,
+    });
+
+    if (response.status === 429) return 'rateLimited';
+    if (!response.ok) return 'rejected';
+
+    const result = await response.json();
+    return result.success === true ? null : 'rejected';
+  } catch {
+    // Network failure, timeout or an unreadable reply: delivery is unknown.
+    return 'unconfirmed';
+  } finally {
+    clearTimeout(timeout);
+  }
+};
 
 const Contact = () => {
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [errorKey, setErrorKey] = useState(null);
+  const isSubmitting = useRef(false);
+
   const contactInfo = {
     email: "Wayne.yang7021@gmail.com",
     phone: "0984328248",
@@ -10,11 +59,30 @@ const Contact = () => {
     linkedin: "https://linkedin.com/in/wayne-yang7021"
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    alert("Thank you for your message! (Note: This is a demo form)");
-    event.target.reset();
+    if (isSubmitting.current) return;
+    isSubmitting.current = true;
+
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+
+    setErrorKey(null);
+    setStatus('sending');
+
+    const failure = await sendMessage(fields);
+
+    if (failure) {
+      setErrorKey(failure);
+      setStatus('error');
+    } else {
+      form.reset();
+      setStatus('success');
+    }
+    isSubmitting.current = false;
   };
+
+  const isSending = status === 'sending';
 
   return (
     <section id="contact" className="py-24 relative z-10">
@@ -75,8 +143,11 @@ const Contact = () => {
 
           {/* Right: Contact Form */}
           <div className="animated-section" style={{ transitionDelay: '200ms' }}>
-            <form onSubmit={handleSubmit} className="glass p-8 rounded-2xl space-y-6">
+            <form onSubmit={handleSubmit} aria-busy={isSending} className="glass p-8 rounded-2xl space-y-6">
               <h3 className="text-2xl font-bold text-white mb-6">Send me a message</h3>
+
+              {/* Honeypot: people never see this, and Web3Forms drops submissions that tick it. */}
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-medium-text mb-2">Name</label>
@@ -85,6 +156,7 @@ const Contact = () => {
                   id="name" 
                   name="name" 
                   required 
+                  readOnly={isSending}
                   className="w-full bg-dark-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-gray-600" 
                   placeholder="John Doe" 
                 />
@@ -97,6 +169,7 @@ const Contact = () => {
                   id="email" 
                   name="email" 
                   required 
+                  readOnly={isSending}
                   className="w-full bg-dark-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-gray-600" 
                   placeholder="john@example.com" 
                 />
@@ -109,6 +182,7 @@ const Contact = () => {
                   name="message" 
                   rows="5" 
                   required 
+                  readOnly={isSending}
                   className="w-full bg-dark-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-gray-600 resize-none" 
                   placeholder="How can I help you?"
                 ></textarea>
@@ -116,11 +190,38 @@ const Contact = () => {
               
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary-hover hover:to-indigo-500 text-white font-bold py-4 px-6 rounded-lg shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_30px_rgba(56,189,248,0.5)] transition-all duration-300 flex items-center justify-center space-x-2 group"
+                disabled={isSending}
+                className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary-hover hover:to-indigo-500 text-white font-bold py-4 px-6 rounded-lg shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_30px_rgba(56,189,248,0.5)] transition-all duration-300 flex items-center justify-center space-x-2 group disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <span>Send Message</span>
-                <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                <span>{isSending ? 'Sending...' : 'Send Message'}</span>
+                {isSending ? (
+                  <LoaderCircle size={18} className="animate-spin" />
+                ) : (
+                  <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                )}
               </button>
+
+              <div className="!mt-0">
+                <div role="status">
+                  {status === 'success' && (
+                    <p className="mt-6 flex items-start gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-300">
+                      <CircleCheck size={20} className="mt-0.5 shrink-0" />
+                      <span>Thank you! Your message has been sent.</span>
+                    </p>
+                  )}
+                </div>
+                <div role="alert">
+                  {status === 'error' && (
+                    <p className="mt-6 flex items-start gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-300">
+                      <CircleAlert size={20} className="mt-0.5 shrink-0" />
+                      <span>
+                        {ERROR_MESSAGES[errorKey]} You can also email me at{' '}
+                        <a href={`mailto:${contactInfo.email}`} className="underline break-all hover:text-white">{contactInfo.email}</a>.
+                      </span>
+                    </p>
+                  )}
+                </div>
+              </div>
             </form>
           </div>
 
