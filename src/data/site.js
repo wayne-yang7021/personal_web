@@ -32,6 +32,7 @@ export const education = [
 ];
 
 // Newest first, by end date. `kind` picks the section on the resume page; `object` picks the drawing on the home page.
+// `story` is the text on the home page, `points` the text on the resume. Keep the facts in both the same.
 export const experience = [
   {
     kind: 'work',
@@ -39,6 +40,10 @@ export const experience = [
     organization: 'HTC',
     role: 'HR Tech Intern',
     dates: 'Jul 2025 to May 2026',
+    story: [
+      'I built a chatbot that lives in Microsoft Teams, so 1,000+ employees can simply ask about HR policies.',
+      'I also built a reporting system that turned hours of work into minutes, and taught Python to 30+ people in HR so they can explore the data themselves.',
+    ],
     points: [
       'Developed and launched an AI chatbot with Microsoft Copilot Studio, opening HR policies and information to 1,000+ employees through Microsoft Teams.',
       'Built and deployed a full-stack reporting system with Next.js, REST APIs and Microsoft Azure, connecting SharePoint and internal data sources. Reports went from hours to minutes.',
@@ -51,22 +56,13 @@ export const experience = [
     organization: 'NTU Computer and Information Networking Center',
     role: 'Software Development Assistant',
     dates: 'Aug 2025 to Jan 2026',
+    story: [
+      'A campus map you can talk to. Search for a place, or ask the chatbot, which runs on a local language model.',
+      'I worked on both sides of it: the interactive map in Next.js and Leaflet, and the FastAPI services behind it.',
+    ],
     points: [
       'Developed a full-stack campus navigation system that combines interactive maps with a RAG-based local LLM chatbot.',
       'Built the frontend with Next.js and Leaflet and the REST APIs with FastAPI, using campus location and facility data for map-based search.',
-    ],
-  },
-  {
-    kind: 'research',
-    object: 'camera',
-    organization: 'CHLab',
-    role: 'Undergraduate Research Student, National Taiwan University',
-    dates: 'Jan 2025 to Dec 2025',
-    advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
-    points: [
-      'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
-      'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
-      'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
     ],
   },
   {
@@ -75,6 +71,10 @@ export const experience = [
     organization: 'ASJade Technology',
     role: 'Software Engineering Intern',
     dates: 'Jan 2025 to Jun 2025',
+    story: [
+      'EVision is an AI assistant for companies that run 100+ EV charging sites. Ask it a question, and the stations in its answer light up on a map.',
+      'I led the team of four interns who built it. We showed it to 250+ visitors at COMPUTEX, E-Mobility Taiwan and ACT Expo.',
+    ],
     points: [
       'Led a four-person intern team in developing EVision, a full-stack AI assistant for EV charging operators managing 100+ sites.',
       'Trained a query classifier with over 90% accuracy on test data, connected a local LLM to charging station data, and built an interactive map that highlights stations mentioned in answers.',
@@ -87,12 +87,28 @@ export const experience = [
     organization: 'PDOGS',
     role: 'Frontend Developer, part-time',
     dates: 'Jun 2023 to Sep 2023',
+    story: [
+      'PDOGS is where 300+ NTU students hand in their code and have it graded.',
+      'I rebuilt its frontend, moving it from React to Next.js and TypeScript so the code is easier to look after.',
+    ],
     points: [
       'Refactored PDOGS (Programming Grading System), a programming submission and grading platform used by 300+ NTU students.',
       'Migrated the React frontend to Next.js with TypeScript to improve code structure and maintainability.',
     ],
   },
 ];
+
+export const research = {
+  organization: 'CHLab',
+  role: 'Undergraduate Research Student, National Taiwan University',
+  dates: 'Jan 2025 to Dec 2025',
+  advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
+  points: [
+    'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
+    'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
+    'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
+  ],
+};
 
 // `cover` is a file in public/. The current ones are temporary drawings: replace the file or the path with a photo.
 export const projects = [

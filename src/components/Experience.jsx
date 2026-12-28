@@ -6,7 +6,7 @@ import { peakPath, peakShadePath } from '../lib/ridge';
 import { trailPath } from '../lib/trail';
 import { experience } from '../data/site';
 
-const SEEDS = [0, 4.6, 0.9, 3.7, 5.4]; // one skyline for each stop; the first has the peak instead
+const SEEDS = [0, 4.6, 0.9, 5.4]; // one skyline for each stop; the first has the peak instead
 
 // Measures the stops and leads the trail past each of them, on the side without text.
 const useTrail = (mountain) => {
@@ -64,7 +64,7 @@ const Experience = () => {
                   <ExperienceObject name={job.object} />
                   <h3 className={job.organization.length > 20 ? 'is-long' : undefined}>{job.organization}</h3>
                   <p className="stop-role">{job.role}<br />{job.dates}</p>
-                  <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                  <div className="stop-story">{job.story.map((text) => <p key={text}>{text}</p>)}</div>
                 </div>
               </div>
             </li>

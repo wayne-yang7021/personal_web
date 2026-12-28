@@ -18,15 +18,6 @@ const DRAWINGS = {
       <path className="o-line" d="M84 92h8q8 0 8 9v18q0 8 6 8t6-8V62L100 48" />
     </>
   ),
-  camera: (
-    <>
-      <path className="o-line" d="M60 84L30 150M60 84l30 66M60 84v66" />
-      <path className="o-ink" d="M12 34h72v48H12zM84 48l24-13v46L84 68z" />
-      <circle className="o-ink" cx="32" cy="20" r="16" /><circle className="o-ink" cx="66" cy="22" r="13" />
-      <circle className="o-light" cx="32" cy="20" r="6" /><circle className="o-light" cx="66" cy="22" r="5" />
-      <path className="o-hot" d="M22 46h26v10H22z" />
-    </>
-  ),
   map: (
     <>
       <path className="o-ink" d="M57 96h6v54h-6z" />

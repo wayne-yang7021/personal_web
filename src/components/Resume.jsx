@@ -1,6 +1,6 @@
 import React from 'react';
 import { ridgePath } from '../lib/ridge';
-import { activities, contact, education, experience, projects, resume, skills } from '../data/site';
+import { activities, contact, education, experience, projects, research, resume, skills } from '../data/site';
 
 const HILLS = [
   ['is-far', ridgePath({ base: 90, height: 84, seed: 0.6, bottom: 200 })],
@@ -61,7 +61,7 @@ const Resume = () => (
         <Entry title={projects[0].title} place={projects[0].tools.join(', ')} points={projects[0].points} />
         {ofKind('project').map((job) => <Job key={job.organization} job={job} />)}
       </Section>
-      <Section title="Research">{ofKind('research').map((job) => <Job key={job.organization} job={job} />)}</Section>
+      <Section title="Research"><Job job={research} /></Section>
       {['Leadership', 'Community'].map((kind) => (
         <Section key={kind} title={kind}>
           {activities.filter((item) => item.kind === kind).map((item) => (

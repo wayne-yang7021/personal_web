@@ -1,6 +1,6 @@
 import React from 'react';
 import Ridge from './Ridge';
-import { notes } from '../data/site';
+import { notes, research } from '../data/site';
 
 // In the order the pipeline runs.
 const STEPS = [
@@ -17,8 +17,9 @@ const Research = () => (
       <div className="split">
         <h2 className="approach">{notes.length ? 'Research & notes' : 'Research'}</h2>
         <div>
-          <p className="lead">Where does a product belong in a picture?</p>
-          <p>At CHLab, National Taiwan University, I developed ADSPA, an automated video product placement system. It looks for suitable places from semantic context, spatial layout and scene geometry. My advisor was Prof. Chih-Hung Peng.</p>
+          <p className="lead">Where does a product belong in a video?</p>
+          <p>That was my question at {research.organization}, where I developed ADSPA, a system that finds the right spot for a product inside a video. It weighs what the scene is about, how it is laid out and how deep it is.</p>
+          <p><strong>{research.role}</strong><br />{research.dates}. Advisor: {research.advisor}</p>
         </div>
       </div>
       <ol className="steps">

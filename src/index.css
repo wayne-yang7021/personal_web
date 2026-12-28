@@ -72,16 +72,14 @@
 /* The mountain of Experience, between About and Projects: far at the summit, near at the foot */
 .mountain { --ink: #08262e; --o-ink: #08262e; --o-light: #fff8d8; --o-soft: #a5cb8d; --o-hot: #ff4a1c; --trail: #fff8d8; --shade: #a5cb8d; }
 .mountain, .stop.is-1 { --ground: #bcd796; }
-.stop.is-2 { --ground: #a5cb8d; }
-.stop.is-3 { --ground: #8dbe88; }
-.stop.is-4 { --ground: #78b384; }
-.stop.is-5 { --ground: #65a780; }
+.stop.is-2 { --ground: #9fc78c; }
+.stop.is-3 { --ground: #82b786; }
+.stop.is-4 { --ground: #65a780; }
 .is-depth .mountain { --ink: #fbeedd; --o-ink: #08051a; --o-light: #fcd27a; --o-soft: #b5324f; --o-hot: #f1711f; --trail: #fcb13a; --shade: #1f0e49; }
 .is-depth .mountain, .is-depth .stop.is-1 { --ground: #2d0f5c; }
-.is-depth .stop.is-2 { --ground: #3b0f6f; }
-.is-depth .stop.is-3 { --ground: #4b1070; }
-.is-depth .stop.is-4 { --ground: #5b1570; }
-.is-depth .stop.is-5 { --ground: #6a1970; }
+.is-depth .stop.is-2 { --ground: #421070; }
+.is-depth .stop.is-3 { --ground: #561470; }
+.is-depth .stop.is-4 { --ground: #6a1970; }
 
 /* ---------- Base ---------- */
 
@@ -282,7 +280,7 @@ html {
 
 @media (min-width: 800px) {
   .split { grid-template-columns: 5fr 7fr; gap: 48px; }
-  .split.is-demo { grid-template-columns: 1fr 1.3fr; align-items: center; }
+  .split.is-demo { grid-template-columns: 1fr 1.7fr; align-items: center; }
   .skills div { grid-template-columns: 3fr 9fr; gap: 48px; align-items: baseline; }
   .steps { grid-template-columns: repeat(4, 1fr); }
 }
@@ -307,8 +305,9 @@ html {
 .stop h3 { font-size: clamp(3.1rem, 14.5vw, 5.6rem); line-height: 0.86; }
 .stop h3.is-long { font-size: clamp(2.3rem, 10vw, 3.4rem); line-height: 0.92; }
 .stop-role { margin-top: 14px; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
-.stop ul { display: grid; gap: 12px; margin-top: 20px; }
-.stop ul li { max-width: 34em; text-wrap: pretty; }
+.stop-story { margin-top: 18px; font-size: 1.125rem; line-height: 1.5; }
+.stop-story p { max-width: 30em; text-wrap: pretty; }
+.stop-story p + p { margin-top: 0.8em; }
 .stop-object { display: block; width: 84px; height: auto; margin-bottom: 20px; overflow: visible; }
 
 .trail { position: absolute; inset: 0; pointer-events: none; }
@@ -432,38 +431,86 @@ html:has(.project-page[open]) { overflow: hidden; }
 /* ---------- Experiment ---------- */
 
 .is-demo { margin-top: 36px; }
-.reading { font-weight: 600; font-variant-numeric: tabular-nums; }
-.scene { display: block; width: 100%; height: auto; }
-.scene path { transition: fill var(--recolor); }
-.wall { fill: #dbe8a2; }
-.table { fill: #a5cb8d; }
-.window { fill: #fff8d8; }
-.window-bar { fill: none; stroke: #a5cb8d; stroke-width: 5; }
-.pot { fill: #a83a19; }
-.leaf { fill: #2b7d68; }
-.box { fill: #e8b04a; }
-.box-side { fill: #c68a2b; }
-.shadow { fill: #08262e; opacity: 0.3; }
-.bottle-glass { fill: #ff4a1c; }
-.bottle-label { fill: #fff8d8; }
-.bottle-shade { fill: #08262e; opacity: var(--shade); }
-.bottle-outline { fill: none; stroke: #08262e; stroke-width: 2; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
-.handle { cursor: grab; touch-action: none; outline: none; }
-.handle rect { fill: transparent; touch-action: none; }
-.site .handle:focus-visible { outline: none; }
-.handle:focus-visible rect { stroke: #08262e; stroke-width: 3; }
-.scene.is-held .handle { cursor: grabbing; }
-.scene.is-held .shadow { opacity: 0.45; }
-.is-depth .wall { fill: #140b34; }
-.is-depth .table { fill: #4b1070; }
-.is-depth .window { fill: #2a0d52; }
-.is-depth .window-bar { stroke: #140b34; }
-.is-depth .pot, .is-depth .leaf { fill: #a62d60; }
-.is-depth .box { fill: #f1711f; }
-.is-depth .box-side { fill: #d95a2a; }
-.is-depth .bottle-glass, .is-depth .bottle-label { fill: #fbd24a; }
-.is-depth .bottle-shade { fill: #8c2369; opacity: calc(var(--shade) * 1.9); }
-.is-depth .bottle-outline, .is-depth .handle:focus-visible rect { stroke: #fcffa4; }
+.film { overflow: hidden; background: #08262e; }
+.film-picture { display: block; width: 100%; height: auto; }
+.film path, .film circle { transition: fill var(--recolor); }
+.f-wall { fill: #dbe8a2; }
+.f-sky { fill: #fff8d8; }
+.f-hill { fill: #a5cb8d; }
+.f-tower { fill: #4f9d7e; }
+.f-bar, .f-wire, .f-sleeve, .f-mug-handle, .f-near-line, .p-spot { fill: none; stroke: #4f9d7e; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.f-wire { stroke: #08262e; stroke-width: 3; }
+.f-lamp { fill: #ff4a1c; }
+.f-coat { fill: #1c625a; }
+.f-sleeve { stroke: #17544f; stroke-width: 17; }
+.f-skin { fill: #efb98a; }
+.f-hair { fill: #08262e; }
+.f-table { fill: #e8b04a; }
+.f-edge { fill: #f3c76c; }
+.f-shadow { fill: #08262e; opacity: 0.22; }
+.f-mug { fill: #fff8d8; }
+.f-mug-handle { stroke: #fff8d8; stroke-width: 5; }
+.f-near { fill: #08262e; }
+.f-near-line { stroke: #08262e; stroke-width: 22; }
+.p-hot { fill: #ff4a1c; }
+.p-light { fill: #fff8d8; }
+.p-ink { fill: #08262e; }
+.p-green { fill: #1c625a; }
+.p-box { fill: #4f9d7e; }
+.p-box-side { fill: #2b7d68; }
+.p-spot { stroke: #08262e; stroke-width: 3; }
+/* As a depth map: the nearer, the brighter. */
+.is-depth .f-wall { fill: #140b34; }
+.is-depth .f-sky { fill: #08051a; }
+.is-depth .f-hill, .is-depth .f-tower { fill: #1f0e49; }
+.is-depth .f-bar, .is-depth .f-wire { stroke: #2d0f5c; }
+.is-depth .f-lamp { fill: #4b1070; }
+.is-depth .f-coat, .is-depth .f-skin, .is-depth .f-hair { fill: #9a2a62; }
+.is-depth .f-sleeve { stroke: #b5324f; }
+.is-depth .f-table { fill: #7a1d6d; }
+.is-depth .f-edge { fill: #6a1970; }
+.is-depth .f-mug { fill: #d95a2a; }
+.is-depth .f-mug-handle { stroke: #d95a2a; }
+.is-depth .film-product path { fill: #fca50a; }
+.is-depth .film-product .p-light, .is-depth .film-product .p-box-side { fill: #f1711f; }
+.is-depth .film-product .p-spot { fill: none; stroke: #fca50a; }
+.is-depth .f-near { fill: #fcffa4; }
+.is-depth .f-near-line { stroke: #fcffa4; }
+
+/* One 11 second loop. Every part shares it, so the film can pause as a whole. */
+.film-far, .film-table, .film-near, .film-arm, .film-mug { animation: 11s ease-in-out infinite paused; }
+.film.is-playing :is(.film-far, .film-table, .film-near, .film-arm, .film-mug) { animation-play-state: running; }
+.film-far { animation-name: film-far; }
+.film-table { transform-origin: 240px 200px; animation-name: film-table; }
+.film-near { transform: translateX(560px); animation-name: film-near; animation-timing-function: linear; }
+.film-arm { transform-origin: 312px 180px; animation-name: film-arm; }
+.film-mug { transform-origin: 262px 198px; animation-name: film-mug; }
+.film-product { animation: film-product 220ms var(--ease-out); }
+@keyframes film-far { 0%, 100% { transform: translateX(7px); } 50% { transform: translateX(-7px); } }
+@keyframes film-table { 0%, 100% { transform: translateX(20px); } 50% { transform: translateX(-20px) scale(1.05); } }
+@keyframes film-near { 0%, 58% { transform: translateX(560px); } 84%, 100% { transform: translateX(-150px); } }
+@keyframes film-arm { 0%, 12%, 50%, 100% { transform: rotate(0deg); } 24%, 38% { transform: rotate(128deg); } }
+@keyframes film-mug { 0%, 12%, 50%, 100% { transform: rotate(0deg); } 24%, 38% { transform: rotate(-106deg); } }
+@keyframes film-product { from { opacity: 0; transform: translateY(-8px); } }
+
+.film-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.film-controls fieldset { display: flex; flex-wrap: wrap; gap: 6px; }
+.film-controls label { position: relative; margin: 0; cursor: pointer; }
+.film-controls input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.film-controls span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font-weight: 600;
+  transition: transform 140ms var(--ease-out);
+}
+.film-controls label:active span { transform: scale(0.97); }
+.film-controls input:checked + span { background: var(--ink); color: var(--ground); }
+.film-controls input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.film-controls .button { padding: 0 8px; text-decoration: underline; text-underline-offset: 0.18em; }
 
 /* ---------- Contact ---------- */
 
@@ -556,6 +603,7 @@ form .button:disabled { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) {
   .site { --recolor: 0ms; }
   .walker { display: none; }
+  .film-product { animation: none; }
   .hero { height: 100vh; height: 100svh; }
   #about .edge { display: none; } /* it would cover the depth map button */
 }
