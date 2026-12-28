@@ -12,9 +12,12 @@ export const resume = {
   pdf: 'Tung-Wei-Yang-CV.pdf', // in public/, printed from the resume page (see CLAUDE.md)
 };
 
+// The logos come from the schools' own sites (December 2026) and are their trademarks. `isPlain` marks a one-color logo,
+// which turns white on a dark background.
 export const education = [
   {
     school: 'National Taiwan University',
+    logo: { src: 'schools/ntu.webp', width: 216, height: 216 },
     title: 'BBA in Information Management',
     dates: 'Sep 2022 to Jun 2026',
     points: [
@@ -25,6 +28,7 @@ export const education = [
   },
   {
     school: 'Zurich University of Applied Sciences',
+    logo: { src: 'schools/zhaw.svg', width: 232, height: 242, isPlain: true },
     title: 'Exchange Student',
     dates: 'Feb 2026 to Jun 2026',
     points: ['Financial Data Analytics, Economics, Blockchain.'],

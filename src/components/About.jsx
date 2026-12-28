@@ -14,7 +14,11 @@ const About = () => (
           <p>I’m always curious about what’s possible with technology and excited to take on new challenges.</p>
           <ul className="education">
             {education.map((entry) => (
-              <li key={entry.school}><strong>{entry.school}</strong><br />{entry.title}<br />{entry.dates}</li>
+              <li key={entry.school}>
+                {/* The name is right beside it, so the logo needs no alternative text. */}
+                <img src={entry.logo.src} className={entry.logo.isPlain ? 'is-plain' : undefined} alt="" width={entry.logo.width} height={entry.logo.height} loading="lazy" decoding="async" />
+                <span><strong>{entry.school}</strong><br />{entry.title}<br />{entry.dates}</span>
+              </li>
             ))}
           </ul>
           <p><a className="button is-link" href={resume.page}>Read my resume</a></p>
