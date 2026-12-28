@@ -1,7 +1,9 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import Ridge from './Ridge';
-import ExperienceObject from './ExperienceObject';
+import Flag from './Flag';
 import Hiker from './Hiker';
+import Mountain3D, { canShow3d } from './Mountain3D';
+import StopText from './StopText';
 import { peakPath, peakShadePath } from '../lib/ridge';
 import { trailPath } from '../lib/trail';
 import { experience } from '../data/site';
@@ -38,9 +40,43 @@ const useTrail = (mountain) => {
   return trail;
 };
 
-const Experience = () => {
+// The flat mountain: the trail runs between the texts, and the hiker walks down it.
+const Mountain = () => {
   const mountain = useRef(null);
   const trail = useTrail(mountain);
+
+  return (
+    <div ref={mountain} className="mountain">
+      <svg className="peak" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+        <path d={peakPath} />
+        <path className="peak-shade" d={peakShadePath} />
+      </svg>
+      <ol>
+        {experience.map((job, index) => (
+          <li key={job.organization} className={`stop is-${index + 1}`}>
+            {index > 0 && <Ridge seed={SEEDS[index % SEEDS.length]} />}
+            <div className="wrap stop-body">
+              <StopText job={job} />
+            </div>
+          </li>
+        ))}
+      </ol>
+      {trail && (
+        <div className="trail" data-trail={JSON.stringify(trail)} aria-hidden="true">
+          <svg width={trail.width} height={trail.height}><path d={trailPath(trail, trail.height, trail.widths)} /></svg>
+          <Flag />
+          <div className="walker">
+            <Hiker />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Experience = () => {
+  const [is3d, setIs3d] = useState(canShow3d);
+  const showFlat = useCallback(() => setIs3d(false), []);
 
   return (
     <section id="experience" className="experience">
@@ -50,36 +86,7 @@ const Experience = () => {
           <p className="lead">The summit is my most recent work. Follow the trail down to 2023, where it started.</p>
         </div>
       </div>
-      <div ref={mountain} className="mountain">
-        <svg className="peak" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-          <path d={peakPath} />
-          <path className="peak-shade" d={peakShadePath} />
-        </svg>
-        <ol>
-          {experience.map((job, index) => (
-            <li key={job.organization} className={`stop is-${index + 1}`}>
-              {index > 0 && <Ridge seed={SEEDS[index % SEEDS.length]} />}
-              <div className="wrap stop-body">
-                <div className="stop-text">
-                  <ExperienceObject name={job.object} />
-                  <h3 className={job.organization.length > 20 ? 'is-long' : undefined}>{job.organization}</h3>
-                  <p className="stop-role">{job.role}<br />{job.dates}</p>
-                  <div className="stop-story">{job.story.map((text) => <p key={text}>{text}</p>)}</div>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-        {trail && (
-          <div className="trail" data-trail={JSON.stringify(trail)} aria-hidden="true">
-            <svg width={trail.width} height={trail.height}><path d={trailPath(trail, trail.height, trail.widths)} /></svg>
-            <svg className="flag" viewBox="0 0 60 90"><path className="pole" d="M27 0h6v90h-6z" /><path className="o-hot" d="M33 4l27 13-27 13z" /></svg>
-            <div className="walker">
-              <Hiker />
-            </div>
-          </div>
-        )}
-      </div>
+      {is3d ? <Mountain3D onFail={showFlat} /> : <Mountain />}
     </section>
   );
 };

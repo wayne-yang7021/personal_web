@@ -73,7 +73,7 @@ const Hero = ({ isDepth, onToggleDepth }) => (
         <div className="layer" data-depth="3.2"><Name className="is-yang">YANG</Name></div>
         <div className="layer" data-depth="2"><Rooftops /></div>
       </div>
-      <p className="hero-copy hero-intro">I build software and AI systems, and explore how machines read a scene.</p>
+      <p className="hero-copy hero-intro">I build software, explore AI, and enjoy turning ideas into products that solve <span className="nowrap">real-world</span> problems.</p>
       <button type="button" className="hero-copy button hero-toggle" aria-pressed={isDepth} onClick={onToggleDepth}>
         {isDepth ? 'See the daylight' : 'See the depth map'}
       </button>
