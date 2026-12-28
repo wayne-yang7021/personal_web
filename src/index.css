@@ -196,11 +196,13 @@ html {
   bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
-@media (min-width: 800px) {
+@media (min-width: 800px), (min-width: 560px) and (max-height: 500px) {
   .name.is-tung { left: 4%; bottom: 56%; font-size: min(18vw, 34vh); }
   .name.is-wei { left: 35%; right: auto; bottom: 43%; font-size: min(20vw, 38vh); }
   .name.is-yang { left: auto; right: 4%; bottom: 27%; font-size: min(23vw, 46vh); }
   .tower { left: 74%; bottom: 52%; height: 36%; }
+}
+@media (min-width: 800px) {
   .hero-intro { font-size: 1.5rem; }
 }
 
@@ -222,6 +224,10 @@ html {
 }
 @media (min-width: 600px) and (max-height: 500px) {
   .hero-intro { top: calc(14px + env(safe-area-inset-top)); max-width: calc(100% - 180px); font-size: 1rem; }
+  /* Side by side and clear of the introduction. */
+  .name.is-tung { bottom: 50%; font-size: min(14vw, 34vh); }
+  .name.is-wei { left: 36%; bottom: 40%; font-size: min(15vw, 38vh); }
+  .name.is-yang { bottom: 27%; font-size: min(18vw, 44vh); }
 }
 
 /* One entrance: the name climbs out from behind the hills, far to near. */
@@ -319,7 +325,7 @@ html {
 .stop h3.is-long { font-size: clamp(2.3rem, 10vw, 3.4rem); line-height: 0.92; }
 .stop-role { margin-top: 14px; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
 .stop-story { margin-top: 18px; font-size: 1.125rem; line-height: 1.5; }
-.stop-story p { max-width: 30em; text-wrap: pretty; }
+.stop-story p { max-width: 30em; text-wrap: wrap; }
 .stop-story p + p { margin-top: 0.8em; }
 .stop-object { display: block; width: 84px; height: auto; margin-bottom: 20px; overflow: visible; }
 
@@ -368,17 +374,19 @@ html {
   position: sticky;
   z-index: 2;
   top: 0;
-  height: 46vh;
-  height: 46svh;
+  height: 58vh;
+  height: 58svh;
   overflow: hidden;
   background: #dbe8a2;
+  /* The texts fade as they pass under the scene. */
+  -webkit-mask-image: linear-gradient(#000 76%, transparent 98%);
+  mask-image: linear-gradient(#000 76%, transparent 98%);
   pointer-events: none;
   transition: background-color var(--recolor);
 }
 .is-depth .stage-3d { background: #140b34; }
 .stage-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 400ms ease; }
 .stage-3d.is-ready canvas { opacity: 1; }
-.stage-3d > .edge { z-index: 1001; bottom: -1px; height: 34px; }
 .stage-3d .hiker, .stage-3d .flag, .stage-3d .stop-object {
   position: absolute;
   right: auto;
@@ -393,9 +401,8 @@ html {
 .is-3d .stop { padding: 44px 0 20vh; background: none; }
 .is-3d .stop .stop-text { width: auto; margin: 0; }
 .is-3d .stop .stop-object { display: none; }
-@media (min-width: 800px) {
-  .stage-3d { z-index: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; }
-  .stage-3d > .edge { display: none; }
+@media (min-width: 800px), (min-width: 560px) and (max-height: 500px) {
+  .stage-3d { z-index: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; -webkit-mask-image: none; mask-image: none; }
   /* Quiet ground behind the texts. */
   .stage-3d::after { content: ''; position: absolute; z-index: 1002; inset: 0; background: linear-gradient(90deg, var(--ground) 38%, transparent 60%); opacity: var(--quiet, 0); }
   .is-3d ol { position: relative; z-index: 1; padding: 62vh 0 20vh; }
@@ -404,6 +411,16 @@ html {
   .is-3d .stop .stop-text { width: 43%; }
   .is-3d .stop h3 { font-size: clamp(3.8rem, 7.8vw, 7.2rem); }
   .is-3d .stop h3.is-long { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+}
+
+/* Phones on their side: little height, so smaller titles and two project covers per row. */
+@media (min-width: 560px) and (max-height: 500px) {
+  .site h2 { font-size: 3.2rem; }
+  .stop h3, .is-3d .stop h3 { font-size: 2.9rem; }
+  .stop h3.is-long, .is-3d .stop h3.is-long { font-size: 2.1rem; }
+  .stop-role { margin-top: 10px; font-size: 1rem; }
+  .stop-story { margin-top: 12px; font-size: 1rem; }
+  .is-3d .stop .stop-text { width: 46%; }
 }
 
 /* ---------- Projects ---------- */
@@ -427,6 +444,9 @@ html {
   .covers li:nth-child(4n + 1), .covers li:nth-child(4n) { grid-column: span 7; }
   .covers li:nth-child(4n + 2), .covers li:nth-child(4n + 3) { grid-column: span 5; }
   .cover-frame { height: clamp(300px, 36vw, 460px); aspect-ratio: auto; }
+}
+@media (min-width: 560px) and (max-width: 799px) {
+  .covers { grid-template-columns: repeat(2, 1fr); }
 }
 /* With a mouse, the introduction slides over the picture. Touch screens show it under the title instead. */
 @media (hover: hover) and (pointer: fine) and (min-width: 800px) {

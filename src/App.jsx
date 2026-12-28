@@ -23,7 +23,20 @@ const App = () => {
   useEffect(() => {
     const color = isDepth ? '#140b34' : '#dbe8a2';
     document.querySelector('meta[name="theme-color"]').content = color;
-    document.documentElement.style.backgroundColor = color;
+  }, [isDepth]);
+
+  // Some phones held sideways keep a strip beside the page free for the camera. It takes the color of the section on screen.
+  useEffect(() => {
+    const onScreen = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => (isIntersecting ? onScreen.add(target) : onScreen.delete(target)));
+      const section = [...onScreen].sort((a, b) => (a.contains(b) ? 1 : -1))[0];
+      if (!section) return;
+      const style = getComputedStyle(section);
+      document.documentElement.style.backgroundColor = style.getPropertyValue(section.matches('.hero') ? '--sky' : '--ground');
+    }, { rootMargin: '-50% 0px' });
+    root.current.querySelectorAll('.hero, .band, .mountain').forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, [isDepth]);
 
   const toggleDepth = () => setIsDepth((on) => !on);

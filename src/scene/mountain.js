@@ -5,6 +5,8 @@ import { buildTerrain, trailAt } from './terrain';
 // The hiker, the signs and the flag are the site's own SVG drawings, placed over the canvas.
 const FIELD = Math.tan((36 / 2) * (Math.PI / 180));
 const STOPS = [0.2, 0.45, 0.71, 0.96]; // where on the trail each job stands
+// The same condition as the side by side layout in index.css.
+const SIDE_BY_SIDE = '(min-width: 800px), (min-width: 560px) and (max-height: 500px)';
 const mix = (a, b, t) => a + (b - a) * t;
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -100,7 +102,7 @@ export const startMountain = (mountain, onLost) => {
 
   const measure = () => {
     const box = stage.getBoundingClientRect();
-    const isWide = window.innerWidth >= 800;
+    const isWide = window.matchMedia(SIDE_BY_SIDE).matches;
     size = { width: box.width, height: box.height, isWide };
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(box.width * ratio);
@@ -109,7 +111,7 @@ export const startMountain = (mountain, onLost) => {
 
     const top = mountain.getBoundingClientRect().top + window.scrollY;
     // The hiker reaches a sign as its text reaches this line, and strolls on while it is read.
-    const line = isWide ? window.innerHeight * 0.32 : box.height + (window.innerHeight - box.height) * 0.3;
+    const line = isWide ? window.innerHeight * 0.32 : box.height + (window.innerHeight - box.height) * 0.25;
     keys = [[top - window.innerHeight * 0.5, 0]];
     texts.forEach((text, index) => {
       const { top: from, bottom: to } = text.getBoundingClientRect();
@@ -135,7 +137,7 @@ export const startMountain = (mountain, onLost) => {
     // Starts far enough away to see the whole mountain, then follows the hiker from downhill.
     const near = ease(clamp(place / STOPS[0]));
     const angle = point.angle + mix(-0.5, 0.12, near);
-    const distance = mix(isWide ? 47 : 40, isWide ? 15 : 12.5, near);
+    const distance = mix(isWide ? 47 : 40, isWide ? (height < 500 ? 12.5 : 15) : 9.3, near);
     const focus = [point.x * near, mix(7.5, point.y + 1.1, near), point.z * near];
     const rise = mix(0.2, 0.36, near);
     const eye = [focus[0] + Math.cos(angle) * distance * Math.cos(rise), focus[1] + distance * Math.sin(rise), focus[2] + Math.sin(angle) * distance * Math.cos(rise)];
@@ -143,7 +145,7 @@ export const startMountain = (mountain, onLost) => {
     const forward = normalize(focus.map((part, i) => part - eye[i]));
     const right = normalize(cross(forward, [0, 1, 0]));
     const up = cross(right, forward);
-    const lens = [height / width / FIELD, 1 / FIELD, isWide ? 0.42 : 0, isWide ? -0.06 : -0.12];
+    const lens = [height / width / FIELD, 1 / FIELD, isWide ? 0.42 : mix(0, -0.24, near), isWide ? -0.06 : mix(-0.12, -0.1, near)];
 
     const project = ([x, y, z]) => {
       const p = [x - eye[0], y - eye[1], z - eye[2]];
@@ -181,8 +183,8 @@ export const startMountain = (mountain, onLost) => {
     const ahead = project([next.x, next.y, next.z]);
     if (walked !== 0) facing = Math.sign(ahead.x - spot.x) * Math.sign(walked) || facing;
     signs.forEach((sign, index) => {
-      // Ahead of the hiker on phones. On wide screens behind them, away from the text.
-      const post = trailAt(STOPS[index] + ((isWide ? -0.026 : 0.022) / (0.3 + STOPS[index])));
+      // Just behind the hiker, away from the text.
+      const post = trailAt(STOPS[index] - 0.026 / (0.3 + STOPS[index]));
       const inward = 1 - 1.15 / post.r;
       const [x, z] = [post.x * inward, post.z * inward];
       const at = put(sign, [x, heightAt(x, z), z], 2.7, 156);

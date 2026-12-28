@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import ExperienceObject from './ExperienceObject';
 import Flag from './Flag';
 import Hiker from './Hiker';
-import Ridge from './Ridge';
 import StopText from './StopText';
 import { experience } from '../data/site';
 
@@ -16,7 +15,7 @@ export const canShow3d = () => {
   }
 };
 
-// The mountain in 3D. The scene stays on the screen while the texts scroll: beside it on wide screens, below it on phones.
+// The mountain in 3D. The scene stays on the screen while the texts scroll: beside it on wide screens and phones held sideways, below it on phones held upright.
 const Mountain3D = ({ onFail }) => {
   const mountain = useRef(null);
 
@@ -50,7 +49,6 @@ const Mountain3D = ({ onFail }) => {
         <Flag />
         {experience.map((job) => <ExperienceObject key={job.organization} name={job.object} />)}
         <Hiker />
-        <Ridge seed={0.9} />
       </div>
       <ol>
         {experience.map((job) => (
