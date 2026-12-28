@@ -33,6 +33,9 @@ export const education = [
 
 // Newest first, by end date. `kind` picks the section on the resume page; `object` picks the drawing on the home page.
 // `story` is the text on the home page, `points` the text on the resume. Keep the facts in both the same.
+// A point can also be { text, pdf }: `pdf` is a sentence that only the printed PDF shows, not the resume page.
+// `photos` appear under the story, up to three: { src: 'experience/htc-1.jpg', alt: '...', width: 1600, height: 1200 },
+// with the files in public/experience/. Nothing shows while the list is empty.
 export const experience = [
   {
     kind: 'work',
@@ -44,9 +47,13 @@ export const experience = [
       'At HTC, I worked on bringing AI and automation into everyday HR workflows. I developed an AI-powered assistant using Microsoft Copilot Studio, making HR information more accessible to over 1,000 employees through Microsoft Teams.',
       'I also built and deployed a full-stack reporting system using Next.js, REST APIs, and Microsoft Azure to automate data retrieval and report generation. Beyond development, I designed and taught Python courses for 30+ HR professionals to help them work with data independently.',
     ],
+    photos: [],
     points: [
       'Developed and launched an AI chatbot with Microsoft Copilot Studio, opening HR policies and information to 1,000+ employees through Microsoft Teams.',
-      'Built and deployed a full-stack reporting system with Next.js, REST APIs and Microsoft Azure, connecting SharePoint and internal data sources. Reports went from hours to minutes.',
+      {
+        text: 'Built and deployed a full-stack reporting system with Next.js, REST APIs and Microsoft Azure, connecting SharePoint and internal data sources.',
+        pdf: 'Reports went from hours to minutes.',
+      },
       'Designed and taught Python courses for 30+ HR staff, so they can analyze data independently.',
     ],
   },
@@ -60,6 +67,7 @@ export const experience = [
       'I worked on a campus navigation system that helps students and visitors find buildings, facilities, and other campus locations through an interactive map and an AI-powered chatbot.',
       'I contributed to both the frontend and backend, building map features with Next.js and Leaflet, developing REST APIs with FastAPI, and integrating a locally deployed language model with retrieval-augmented generation (RAG) to answer campus-related questions.',
     ],
+    photos: [],
     points: [
       'Developed a full-stack campus navigation system that combines interactive maps with a RAG-based local LLM chatbot.',
       'Built the frontend with Next.js and Leaflet and the REST APIs with FastAPI, using campus location and facility data for map-based search.',
@@ -76,6 +84,7 @@ export const experience = [
       'My work focused on building an intent classification model, integrating a locally deployed LLM with charging station data, and developing an interactive map that highlights stations mentioned in the conversation.',
       'Our prototype was showcased at COMPUTEX, E-Mobility Taiwan, and ACT Expo, reaching over 250 visitors.',
     ],
+    photos: [],
     points: [
       'Led a four-person intern team in developing EVision, a full-stack AI assistant for EV charging operators managing 100+ sites.',
       'Trained a query classifier with over 90% accuracy on test data, connected a local LLM to charging station data, and built an interactive map that highlights stations mentioned in answers.',
@@ -92,6 +101,7 @@ export const experience = [
       'PDOGS is an automated programming assignment grading platform used by over 300 students at National Taiwan University.',
       'I helped modernize its frontend by migrating the existing React application to Next.js and TypeScript, improving code maintainability and creating a more structured foundation for future development.',
     ],
+    photos: [],
     points: [
       'Refactored PDOGS (Programming Grading System), a programming submission and grading platform used by 300+ NTU students.',
       'Migrated the React frontend to Next.js with TypeScript to improve code structure and maintainability.',

@@ -20,7 +20,11 @@ const Entry = ({ title, place, dates, note, points }) => (
     </header>
     <div>
       {note && <p>{note}</p>}
-      <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
+      <ul>
+        {points.map((point) => (
+          <li key={point.text ?? point}>{point.text ?? point}{point.pdf && <span className="cv-pdf-only"> {point.pdf}</span>}</li>
+        ))}
+      </ul>
     </div>
   </article>
 );
