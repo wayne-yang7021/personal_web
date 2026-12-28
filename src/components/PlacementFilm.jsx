@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Ridge from './Ridge';
 
 const EMPTY = 'Nothing';
 
@@ -80,7 +79,8 @@ const Film = ({ product }) => (
   </svg>
 );
 
-const Experiments = () => {
+// The idea behind ADSPA as a drawing. It is not output from the system, and the text has to say so.
+const PlacementFilm = () => {
   const film = useRef(null);
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -94,37 +94,27 @@ const Experiments = () => {
   }, []);
 
   return (
-    <section id="experiments" className="band is-4">
-      <Ridge seed={0.4} />
-      <div className="wrap">
-        <h2 className="section-title">Experiments</h2>
-        <div className="split is-demo">
-          <div>
-            <p className="lead">One scene, any product.</p>
-            <p>Pick what goes on the table. The camera moves and people pass in front, and the product stays where it belongs.</p>
-            <p>This is a drawing that shows the idea behind my research, not output from ADSPA.</p>
-          </div>
-          <div>
-            <div ref={film} className={isPlaying && isVisible ? 'film is-playing' : 'film'}>
-              <Film product={PRODUCTS[index]} />
-            </div>
-            <div className="film-controls">
-              <fieldset>
-                <legend className="visually-hidden">Product on the table</legend>
-                {PRODUCTS.map(({ name }, i) => (
-                  <label key={name}>
-                    <input type="radio" name="product" checked={i === index} onChange={() => setIndex(i)} />
-                    <span>{name}</span>
-                  </label>
-                ))}
-              </fieldset>
-              <button type="button" className="button is-plain" onClick={() => setIsPlaying((on) => !on)}>{isPlaying ? 'Pause' : 'Play'}</button>
-            </div>
-          </div>
-        </div>
+    <>
+      <h3>One scene, any product</h3>
+      <p>Pick what goes on the table. The camera moves and people pass in front, and the product stays where it belongs.</p>
+      <div ref={film} className={isPlaying && isVisible ? 'film is-playing' : 'film'}>
+        <Film product={PRODUCTS[index]} />
       </div>
-    </section>
+      <div className="film-controls">
+        <fieldset>
+          <legend className="visually-hidden">Product on the table</legend>
+          {PRODUCTS.map(({ name }, i) => (
+            <label key={name}>
+              <input type="radio" name="product" checked={i === index} onChange={() => setIndex(i)} />
+              <span>{name}</span>
+            </label>
+          ))}
+        </fieldset>
+        <button type="button" className="button is-plain" onClick={() => setIsPlaying((on) => !on)}>{isPlaying ? 'Pause' : 'Play'}</button>
+      </div>
+      <p className="film-note">This is a drawing that shows the idea, not output from ADSPA.</p>
+    </>
   );
 };
 
-export default Experiments;
+export default PlacementFilm;

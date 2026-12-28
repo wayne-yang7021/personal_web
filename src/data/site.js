@@ -12,9 +12,12 @@ export const resume = {
   pdf: 'Tung-Wei-Yang-CV.pdf', // in public/, printed from the resume page (see CLAUDE.md)
 };
 
+// The logos come from the schools' own sites (December 2026) and are their trademarks. `isPlain` marks a one-color logo,
+// which turns white on a dark background.
 export const education = [
   {
     school: 'National Taiwan University',
+    logo: { src: 'schools/ntu.webp', width: 216, height: 216 },
     title: 'BBA in Information Management',
     dates: 'Sep 2022 to Jun 2026',
     points: [
@@ -25,6 +28,7 @@ export const education = [
   },
   {
     school: 'Zurich University of Applied Sciences',
+    logo: { src: 'schools/zhaw.svg', width: 232, height: 242, isPlain: true },
     title: 'Exchange Student',
     dates: 'Feb 2026 to Jun 2026',
     points: ['Financial Data Analytics, Economics, Blockchain.'],
@@ -109,18 +113,34 @@ export const experience = [
   },
 ];
 
-export const research = {
-  organization: 'CHLab',
-  role: 'Undergraduate Research Student',
-  university: 'National Taiwan University',
-  dates: 'Jan 2025 to Dec 2025',
-  advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
-  points: [
-    'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
-    'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
-    'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
-  ],
-};
+// Newest first. Each study is a cover on the home page that opens into its own page, like a project.
+// `summary`, `story` and `steps` are for the home page, `points` for the resume. `cover` is a file in public/.
+export const research = [
+  {
+    title: 'ADSPA',
+    fullTitle: 'Adaptive Diffusion-based Spatial Placement for Advertisement',
+    cover: 'research/adspa.svg',
+    summary: 'How can AI determine where a product naturally belongs in a video?',
+    organization: 'CHLab',
+    role: 'Undergraduate Research Student',
+    university: 'National Taiwan University',
+    dates: 'Jan 2025 to Dec 2025',
+    advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
+    story: ['An automated system that places products into existing videos. I worked on it in a team of five.'],
+    steps: [
+      ['Detect', 'YOLOv8 and SAM 2 find and outline the objects in the scene.'],
+      ['Measure', 'MiDaS estimates their relative depth.'],
+      ['Reason', 'A vision-language model chooses the location and scale.'],
+      ['Blend', 'Objects in front cover the product, and diffusion-based editing blends it in.'],
+    ],
+    film: true, // shows PlacementFilm, which is about this study only
+    points: [
+      'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
+      'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
+      'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
+    ],
+  },
+];
 
 // `cover` is a file in public/. The current ones are temporary drawings: replace the file or the path with a photo.
 export const projects = [

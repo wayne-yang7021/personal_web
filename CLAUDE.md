@@ -9,8 +9,9 @@
 - 履歷頁：`resume.html` → `src/resume.jsx` → `src/components/Resume.jsx`，樣式在 `src/resume.css`（含列印版）。改動事實後要重新產生 `public/Tung-Wei-Yang-CV.pdf`：建置後用 Chromium 開啟 `resume.html`，以 `page.pdf({ preferCSSPageSize: true, printBackground: true })` 輸出，確認仍是兩頁。
 - 不要提交使用者上傳的原始履歷 PDF 或電話號碼（公開 Repository）。
 - 專案封面在 `public/projects/`，目前是暫用插圖；換照片時改 `site.js` 的 `cover`。
+- 專案與研究共用 `Gallery.jsx`（封面卡片加詳細頁）。新增研究就在 `site.js` 的 `research` 最前面加一筆，封面放 `public/research/`；只有一筆時卡片會占滿整列，兩筆以上排成跟專案一樣的格子。
 - Experience 是一座山：`site.js` 的 `experience` 由新到舊排列，山頂最新、山腳最舊。山路由 `src/lib/trail.js` 依各站位置計算，登山者（`Hiker.jsx`）的步伐在 `src/motion/gait.js`。支援 WebGL 時改顯示 3D 版（`Mountain3D.jsx`、`src/scene/`，原生 WebGL，不需套件）；Reduced Motion 或不支援時回到平面版。經歷的首頁文字是 `story`，履歷文字是 `points`；CHLab 放在 `research`，不在 `experience`。照片放 `public/experience/` 並填入 `photos`。
-- Experiments 是產品置入的概念動畫（SVG 加 CSS 循環），不是研究系統的輸出，文案要維持這個說明。
+- `PlacementFilm.jsx` 是 ADSPA 詳細頁裡的產品置入概念動畫（SVG 加 CSS 循環），不是研究系統的輸出，文案要維持這個說明。
 - 設計概念「景深」：頁面由遠到近，越往下越近。色彩 token 是 `src/index.css` 開頭的 CSS 變數，`.is-depth` 是同一組 token 的深度圖配色；新增顏色時兩組都要給值。
 - 字型自行託管於 `public/fonts/`（Big Shoulders Display 900、Hanken Grotesk，拉丁字元）。
 - 捲動動畫集中在 `src/motion/ScrollMotion.jsx`（GSAP ScrollTrigger），首屏後才載入；載入失敗時頁面仍須完整可讀。
