@@ -9,6 +9,7 @@
 - 履歷頁：`resume.html` → `src/resume.jsx` → `src/components/Resume.jsx`，樣式在 `src/resume.css`（含列印版）。改動事實後要重新產生 `public/Tung-Wei-Yang-CV.pdf`：建置後用 Chromium 開啟 `resume.html`，以 `page.pdf({ preferCSSPageSize: true, printBackground: true })` 輸出，確認仍是兩頁。
 - 不要提交使用者上傳的原始履歷 PDF 或電話號碼（公開 Repository）。
 - 專案封面在 `public/projects/`，目前是暫用插圖；換照片時改 `site.js` 的 `cover`。
+- Experience 是一座山：`site.js` 的 `experience` 由新到舊排列，山頂最新、山腳最舊。山路由 `src/lib/trail.js` 依各站位置計算，貓的行走在 `ScrollMotion.jsx`。
 - 設計概念「景深」：頁面由遠到近，越往下越近。色彩 token 是 `src/index.css` 開頭的 CSS 變數，`.is-depth` 是同一組 token 的深度圖配色；新增顏色時兩組都要給值。
 - 字型自行託管於 `public/fonts/`（Big Shoulders Display 900、Hanken Grotesk，拉丁字元）。
 - 捲動動畫集中在 `src/motion/ScrollMotion.jsx`（GSAP ScrollTrigger），首屏後才載入；載入失敗時頁面仍須完整可讀。

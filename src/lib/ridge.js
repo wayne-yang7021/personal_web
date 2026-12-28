@@ -15,11 +15,20 @@ export const ridgePath = ({ base, height, seed, bottom, step = 10 }) => {
   return `${path}L1000 ${bottom}z`;
 };
 
-// Projects rises right behind the last job, so Experience needs its skyline too.
-export const PROJECTS_SEED = 3.2;
-
 // The skyline on top of a section, in a 1000 by 100 box.
-const EDGE = { base: 92, height: 86 };
-export const edgePath = (seed) => ridgePath({ ...EDGE, seed, bottom: 100 });
-// How high the ground is at x (0 to 1), as a share of the edge's height.
-export const edgeHeightAt = (x, seed) => (100 - EDGE.base + EDGE.height * heightAt(x * 1000, seed)) / 100;
+export const edgePath = (seed) => ridgePath({ base: 92, height: 86, seed, bottom: 100 });
+
+// The summit of Experience, in a 1000 by 500 box with its top in the middle.
+const flank = (x) => {
+  const t = Math.abs(x - 500) / 500;
+  const rough = 16 * Math.sin(x / 21) + 9 * Math.sin(x / 9);
+  return Math.min(500 * t ** 0.85 + rough * Math.min(t * 6, 1) * (1 - t), 500);
+};
+const outline = (from) => {
+  let path = '';
+  for (let x = from; x <= 1000; x += 5) path += `L${x} ${flank(x).toFixed(1)}`;
+  return path;
+};
+export const peakPath = `M0 500${outline(0)}z`;
+// The side of the peak that faces away from the sun.
+export const peakShadePath = `M500 0${outline(500)}L830 440L742 372L758 322L640 246L648 196L556 104z`;

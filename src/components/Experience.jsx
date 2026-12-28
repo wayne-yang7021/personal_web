@@ -1,63 +1,85 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import Ridge from './Ridge';
 import ExperienceObject from './ExperienceObject';
-import { PROJECTS_SEED, edgeHeightAt } from '../lib/ridge';
+import { peakPath, peakShadePath } from '../lib/ridge';
+import { trailPath } from '../lib/trail';
 import { experience } from '../data/site';
 
-// Far to near, like the rest of the page: the oldest job is the furthest hill.
-const ERAS = [...experience].reverse();
-const SEEDS = [2.1, 4.6, 0.9, 3.7, 5.4]; // one skyline for each job
-const OBJECT_AT = 0.8; // where the object stands, from left to right
+const SEEDS = [0, 4.6, 0.9, 3.7, 5.4]; // one skyline for each stop; the first has the peak instead
 
-// Each hill sticks while the next one rises in front of it. One that is taller than the
-// screen sticks only once its end is visible, so no text is ever covered before it can be read.
-const useStickyTops = (list) => {
-  useEffect(() => {
-    const items = [...list.current.children];
-    const update = () =>
-      items.forEach((item) => {
-        item.style.top = `${Math.min(0, window.innerHeight - item.offsetHeight)}px`;
+// Measures the stops and leads the trail past each of them, on the side without text.
+const useTrail = (mountain) => {
+  const [trail, setTrail] = useState(null);
+
+  useLayoutEffect(() => {
+    const element = mountain.current;
+    const measure = () => {
+      const box = element.getBoundingClientRect();
+      const isWide = box.width >= 800;
+      const points = [[box.width / 2, 0]];
+      element.querySelectorAll('.stop-text').forEach((text, index) => {
+        const body = text.parentElement.getBoundingClientRect();
+        const { top, bottom } = text.getBoundingClientRect();
+        const fromSide = isWide ? body.width * 0.44 : 20;
+        const x = index % 2 === 0 ? body.right - fromSide : body.left + fromSide;
+        points.push([x - box.left, top - box.top], [x - box.left, bottom - box.top]);
       });
-    const observer = new ResizeObserver(update);
-    items.forEach((item) => observer.observe(item));
-    window.addEventListener('resize', update);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', update);
+      points.push([box.width / 2, box.height]);
+      setTrail({ points, sway: isWide ? box.width * 0.014 : 5, width: box.width, height: box.height, widths: isWide ? [6, 40] : [5, 24] });
     };
-  }, [list]);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [mountain]);
+
+  return trail;
 };
 
 const Experience = () => {
-  const list = useRef(null);
-  useStickyTops(list);
+  const mountain = useRef(null);
+  const trail = useTrail(mountain);
 
   return (
     <section id="experience" className="experience">
       <div className="band is-1 experience-intro">
         <div className="wrap split">
           <h2 className="approach">Experience</h2>
-          <p className="lead">From 2023 to 2026. The nearer the hill, the more recent the work.</p>
+          <p className="lead">The summit is my most recent work. Follow the trail down to 2023, where it started.</p>
         </div>
       </div>
-      <ol ref={list} className="eras">
-        {ERAS.map((job, index) => {
-          const nextSeed = index === ERAS.length - 1 ? PROJECTS_SEED : SEEDS[index + 1];
-          return (
-            <li key={job.organization} className={`era is-${index + 1}`}>
-              <Ridge seed={SEEDS[index]} />
-              <div className="wrap era-body">
-                <div>
+      <div ref={mountain} className="mountain">
+        <svg className="peak" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d={peakPath} />
+          <path className="peak-shade" d={peakShadePath} />
+        </svg>
+        <ol>
+          {experience.map((job, index) => (
+            <li key={job.organization} className={`stop is-${index + 1}`}>
+              {index > 0 && <Ridge seed={SEEDS[index % SEEDS.length]} />}
+              <div className="wrap stop-body">
+                <div className="stop-text">
+                  <ExperienceObject name={job.object} />
                   <h3 className={job.organization.length > 20 ? 'is-long' : undefined}>{job.organization}</h3>
-                  <p className="era-role">{job.role}<br />{job.dates}</p>
+                  <p className="stop-role">{job.role}<br />{job.dates}</p>
+                  <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 </div>
-                <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
               </div>
-              <ExperienceObject name={job.object} style={{ '--at': OBJECT_AT, '--ground-height': edgeHeightAt(OBJECT_AT, nextSeed) }} />
             </li>
-          );
-        })}
-      </ol>
+          ))}
+        </ol>
+        {trail && (
+          <div className="trail" data-trail={JSON.stringify(trail)} aria-hidden="true">
+            <svg width={trail.width} height={trail.height}><path d={trailPath(trail, trail.height, trail.widths)} /></svg>
+            <svg className="flag" viewBox="0 0 60 90"><path className="pole" d="M27 0h6v90h-6z" /><path className="o-hot" d="M33 4l27 13-27 13z" /></svg>
+            <div className="walker">
+              <svg className="walking-cat" viewBox="0 0 100 74">
+                <path d="M22 72V46Q6 40 5 22 4 8 13 4q5 0 3 6-5 14 9 20h37l3-17 7 7h9l7-7 2 17q0 11-11 13v29h-8V52H38v20h-7V54l-2 18z" />
+              </svg>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 };

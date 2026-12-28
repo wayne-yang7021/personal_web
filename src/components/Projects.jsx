@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Ridge from './Ridge';
-import { PROJECTS_SEED } from '../lib/ridge';
 import { projects } from '../data/site';
 
 const SHARED = 'project-cover'; // the cover that turns into the picture on the project's own page
@@ -58,7 +57,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className="band is-2">
-      <Ridge seed={PROJECTS_SEED} />
+      <Ridge seed={3.2} />
       <div className="wrap">
         <h2 className="section-title">Selected projects</h2>
         <ul className="covers">

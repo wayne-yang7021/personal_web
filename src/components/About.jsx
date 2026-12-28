@@ -1,6 +1,6 @@
 import React from 'react';
 import Ridge from './Ridge';
-import { education, resume, skills } from '../data/site';
+import { education, resume } from '../data/site';
 
 const About = () => (
   <section id="about" className="band is-1">
@@ -16,11 +16,6 @@ const About = () => (
           <p><a className="button is-link" href={resume.page}>Read my resume</a></p>
         </div>
       </div>
-      <dl className="skills">
-        {skills.map(([name, list]) => (
-          <div key={name}><dt>{name}</dt><dd>{list}</dd></div>
-        ))}
-      </dl>
     </div>
   </section>
 );

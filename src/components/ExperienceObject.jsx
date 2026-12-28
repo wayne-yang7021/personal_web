@@ -1,6 +1,6 @@
 import React from 'react';
 
-// One thing from each job, standing on the next hill's skyline, which later rises and hides it. Drawn 120 wide and 150 tall, feet at y = 150.
+// One thing from each job, standing beside the trail. Drawn 120 wide and 150 tall, feet at y = 150.
 const DRAWINGS = {
   paper: (
     <>
@@ -45,8 +45,11 @@ const DRAWINGS = {
   ),
 };
 
-const ExperienceObject = ({ name, style }) => (
-  <svg className="era-object" viewBox="0 0 120 150" style={style} aria-hidden="true">{DRAWINGS[name]}</svg>
+const ExperienceObject = ({ name }) => (
+  <svg className="stop-object" viewBox="0 0 120 156" aria-hidden="true">
+    <ellipse className="o-ground" cx="60" cy="149" rx="58" ry="7" />
+    {DRAWINGS[name]}
+  </svg>
 );
 
 export default ExperienceObject;
