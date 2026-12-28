@@ -324,8 +324,18 @@ html {
 .stop h3 { font-size: clamp(3.1rem, 14.5vw, 5.6rem); line-height: 0.86; }
 .stop h3.is-long { font-size: clamp(2.3rem, 10vw, 3.4rem); line-height: 0.92; }
 .stop-role { margin-top: 14px; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
-.stop-story { margin-top: 18px; font-size: 1.125rem; line-height: 1.5; }
-.stop-story p { max-width: 30em; text-wrap: wrap; }
+.stop-story { margin-top: 18px; font-size: 1.0625rem; line-height: 1.5; }
+/* Both edges line up. Hyphens keep the gaps between words small in the narrow column. */
+.stop-story p {
+  max-width: 30em;
+  text-align: justify;
+  text-wrap: wrap;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 2;
+  -webkit-hyphenate-limit-after: 2;
+  hyphenate-limit-chars: 5 2 2;
+}
 .stop-story p + p { margin-top: 0.8em; }
 .stop-object { display: block; width: 84px; height: auto; margin-bottom: 20px; overflow: visible; }
 
