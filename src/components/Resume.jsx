@@ -61,7 +61,7 @@ const Resume = () => (
         <Entry title={projects[0].title} place={projects[0].tools.join(', ')} points={projects[0].points} />
         {ofKind('project').map((job) => <Job key={job.organization} job={job} />)}
       </Section>
-      <Section title="Research"><Job job={research} /></Section>
+      <Section title="Research"><Job job={{ ...research, role: `${research.role}, ${research.university}` }} /></Section>
       {['Leadership', 'Community'].map((kind) => (
         <Section key={kind} title={kind}>
           {activities.filter((item) => item.kind === kind).map((item) => (

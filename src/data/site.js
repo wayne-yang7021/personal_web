@@ -25,7 +25,7 @@ export const education = [
   },
   {
     school: 'Zurich University of Applied Sciences',
-    title: 'Exchange student',
+    title: 'Exchange Student',
     dates: 'Feb 2026 to Jun 2026',
     points: ['Financial Data Analytics, Economics, Blockchain.'],
   },
@@ -41,8 +41,8 @@ export const experience = [
     role: 'HR Tech Intern',
     dates: 'Jul 2025 to May 2026',
     story: [
-      'I built a chatbot that lives in Microsoft Teams, so 1,000+ employees can simply ask about HR policies.',
-      'I also built a reporting system that turned hours of work into minutes, and taught Python to 30+ people in HR so they can explore the data themselves.',
+      'At HTC, I worked on bringing AI and automation into everyday HR workflows. I developed an AI-powered assistant using Microsoft Copilot Studio, making HR information more accessible to over 1,000 employees through Microsoft Teams.',
+      'I also built and deployed a full-stack reporting system using Next.js, REST APIs, and Microsoft Azure to automate data retrieval and report generation. Beyond development, I designed and taught Python courses for 30+ HR professionals to help them work with data independently.',
     ],
     points: [
       'Developed and launched an AI chatbot with Microsoft Copilot Studio, opening HR policies and information to 1,000+ employees through Microsoft Teams.',
@@ -57,8 +57,8 @@ export const experience = [
     role: 'Software Development Assistant',
     dates: 'Aug 2025 to Jan 2026',
     story: [
-      'A campus map you can talk to. Search for a place, or ask the chatbot, which runs on a local language model.',
-      'I worked on both sides of it: the interactive map in Next.js and Leaflet, and the FastAPI services behind it.',
+      'I worked on a campus navigation system that helps students and visitors find buildings, facilities, and other campus locations through an interactive map and an AI-powered chatbot.',
+      'I contributed to both the frontend and backend, building map features with Next.js and Leaflet, developing REST APIs with FastAPI, and integrating a locally deployed language model with retrieval-augmented generation (RAG) to answer campus-related questions.',
     ],
     points: [
       'Developed a full-stack campus navigation system that combines interactive maps with a RAG-based local LLM chatbot.',
@@ -72,8 +72,9 @@ export const experience = [
     role: 'Software Engineering Intern',
     dates: 'Jan 2025 to Jun 2025',
     story: [
-      'EVision is an AI assistant for companies that run 100+ EV charging sites. Ask it a question, and the stations in its answer light up on a map.',
-      'I led the team of four interns who built it. We showed it to 250+ visitors at COMPUTEX, E-Mobility Taiwan and ACT Expo.',
+      'At ASJade, I led a four-person intern team in developing EVision, an AI-powered assistant designed to help operators manage over 100 EV charging sites through natural-language conversations.',
+      'My work focused on building an intent classification model, integrating a locally deployed LLM with charging station data, and developing an interactive map that highlights stations mentioned in the conversation.',
+      'Our prototype was showcased at COMPUTEX, E-Mobility Taiwan, and ACT Expo, reaching over 250 visitors.',
     ],
     points: [
       'Led a four-person intern team in developing EVision, a full-stack AI assistant for EV charging operators managing 100+ sites.',
@@ -85,11 +86,11 @@ export const experience = [
     kind: 'project',
     object: 'paper',
     organization: 'PDOGS',
-    role: 'Frontend Developer, part-time',
+    role: 'Frontend Developer',
     dates: 'Jun 2023 to Sep 2023',
     story: [
-      'PDOGS is where 300+ NTU students hand in their code and have it graded.',
-      'I rebuilt its frontend, moving it from React to Next.js and TypeScript so the code is easier to look after.',
+      'PDOGS is an automated programming assignment grading platform used by over 300 students at National Taiwan University.',
+      'I helped modernize its frontend by migrating the existing React application to Next.js and TypeScript, improving code maintainability and creating a more structured foundation for future development.',
     ],
     points: [
       'Refactored PDOGS (Programming Grading System), a programming submission and grading platform used by 300+ NTU students.',
@@ -100,7 +101,8 @@ export const experience = [
 
 export const research = {
   organization: 'CHLab',
-  role: 'Undergraduate Research Student, National Taiwan University',
+  role: 'Undergraduate Research Student',
+  university: 'National Taiwan University',
   dates: 'Jan 2025 to Dec 2025',
   advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
   points: [

@@ -9,10 +9,14 @@ const About = () => (
       <div className="split">
         <h2 className="approach">About</h2>
         <div>
-          <p className="lead">I'm Wayne. I am exploring computer vision, and I like combining technology with management to create practical solutions.</p>
-          {education.map((entry) => (
-            <p key={entry.school}><strong>{entry.school}</strong><br />{entry.title}, {entry.dates}</p>
-          ))}
+          <p className="lead">I’m Wayne, an Information Management graduate from National Taiwan University with a strong interest in AI and software engineering.</p>
+          <p>Through internships and undergraduate research, I’ve worked on AI applications, full-stack development, and computer vision. I enjoy exploring new technologies, experimenting with ideas, and figuring out how to turn them into something people can actually use.</p>
+          <p>I’m always curious about what’s possible with technology and excited to take on new challenges.</p>
+          <ul className="education">
+            {education.map((entry) => (
+              <li key={entry.school}><strong>{entry.school}</strong><br />{entry.title}<br />{entry.dates}</li>
+            ))}
+          </ul>
           <p><a className="button is-link" href={resume.page}>Read my resume</a></p>
         </div>
       </div>
