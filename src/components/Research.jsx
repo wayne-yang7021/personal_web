@@ -1,5 +1,6 @@
 import React from 'react';
 import Gallery from './Gallery';
+import PlacementFilm from './PlacementFilm';
 import Ridge from './Ridge';
 import { notes, research } from '../data/site';
 
@@ -11,6 +12,7 @@ const detailsOf = (study) => (
     <ol className="method">
       {study.steps.map(([name, text]) => <li key={name}><strong>{name}:</strong> {text}</li>)}
     </ol>
+    {study.film && <PlacementFilm />}
     <h3>{study.role}</h3>
     <p>{study.organization}, {study.university}<br />{study.dates}<br />Advisor: {study.advisor}</p>
   </>

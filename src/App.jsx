@@ -5,7 +5,6 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Research from './components/Research';
-import Experiments from './components/Experiments';
 import Contact from './components/Contact';
 import Menu from './components/Menu';
 
@@ -52,7 +51,6 @@ const App = () => {
         <Projects />
         <Skills />
         <Research />
-        <Experiments />
         <Contact />
       </main>
       {isReady && (

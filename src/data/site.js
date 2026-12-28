@@ -129,6 +129,7 @@ export const research = [
       ['Reason', 'A vision-language model chooses the location and scale.'],
       ['Blend', 'Objects in front cover the product, and diffusion-based editing blends it in.'],
     ],
+    film: true, // shows PlacementFilm, which is about this study only
     points: [
       'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
       'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',

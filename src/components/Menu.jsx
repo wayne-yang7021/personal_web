@@ -7,7 +7,6 @@ const LINKS = [
   ['projects', 'Projects'],
   ['skills', 'Skills'],
   ['research', 'Research'],
-  ['experiments', 'Experiments'],
   ['contact', 'Contact'],
 ];
 
