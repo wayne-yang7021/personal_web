@@ -109,18 +109,33 @@ export const experience = [
   },
 ];
 
-export const research = {
-  organization: 'CHLab',
-  role: 'Undergraduate Research Student',
-  university: 'National Taiwan University',
-  dates: 'Jan 2025 to Dec 2025',
-  advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
-  points: [
-    'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
-    'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
-    'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
-  ],
-};
+// Newest first. Each study is a cover on the home page that opens into its own page, like a project.
+// `summary`, `story` and `steps` are for the home page, `points` for the resume. `cover` is a file in public/.
+export const research = [
+  {
+    title: 'ADSPA',
+    fullTitle: 'Adaptive Diffusion-based Spatial Placement for Advertisement',
+    cover: 'research/adspa.svg',
+    summary: 'How can AI determine where a product naturally belongs in a video?',
+    organization: 'CHLab',
+    role: 'Undergraduate Research Student',
+    university: 'National Taiwan University',
+    dates: 'Jan 2025 to Dec 2025',
+    advisor: 'Prof. Chih-Hung Peng, Department of Information Management',
+    story: ['An automated system that places products into existing videos. I worked on it in a team of five.'],
+    steps: [
+      ['Detect', 'YOLOv8 and SAM 2 find and outline the objects in the scene.'],
+      ['Measure', 'MiDaS estimates their relative depth.'],
+      ['Reason', 'A vision-language model chooses the location and scale.'],
+      ['Blend', 'Objects in front cover the product, and diffusion-based editing blends it in.'],
+    ],
+    points: [
+      'Developed ADSPA, an automated video product placement system that finds suitable locations from semantic context, spatial layout and scene geometry.',
+      'Designed a scene-understanding pipeline with YOLOv8 for object detection, SAM 2 for segmentation and MiDaS for depth estimation, guiding vision-language models on placement and scale.',
+      'Experimented with diffusion-based image editing to blend products naturally into scenes, producing several examples as a team.',
+    ],
+  },
+];
 
 // `cover` is a file in public/. The current ones are temporary drawings: replace the file or the path with a photo.
 export const projects = [
