@@ -360,6 +360,52 @@ html {
   .stop:nth-child(even) .stop-object { right: 70%; left: auto; }
 }
 
+/* The mountain in 3D (src/scene). Without it, everything above still applies. */
+.mountain.is-3d { --ground: #b4d293; background: var(--ground); transition: background-color var(--recolor), color var(--recolor); }
+.is-depth .mountain.is-3d { --ground: #2d0f5c; background: var(--ground); }
+.stage-3d {
+  position: -webkit-sticky;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 46vh;
+  height: 46svh;
+  overflow: hidden;
+  background: #dbe8a2;
+  pointer-events: none;
+  transition: background-color var(--recolor);
+}
+.is-depth .stage-3d { background: #140b34; }
+.stage-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 400ms ease; }
+.stage-3d.is-ready canvas { opacity: 1; }
+.stage-3d > .edge { z-index: 1001; bottom: -1px; height: 34px; }
+.stage-3d .hiker, .stage-3d .flag, .stage-3d .stop-object {
+  position: absolute;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+.stage-3d .hiker { top: -110px; left: -35px; width: 70px; height: 110px; }
+.stage-3d .flag { top: -90px; left: -30px; width: 60px; height: 90px; }
+.stage-3d .stop-object { top: -156px; left: -60px; width: 120px; height: 156px; transition: opacity 200ms ease; }
+.is-3d .stop { padding: 44px 0 20vh; background: none; }
+.is-3d .stop .stop-text { width: auto; margin: 0; }
+.is-3d .stop .stop-object { display: none; }
+@media (min-width: 800px) {
+  .stage-3d { z-index: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; }
+  .stage-3d > .edge { display: none; }
+  /* Quiet ground behind the texts. */
+  .stage-3d::after { content: ''; position: absolute; z-index: 1002; inset: 0; background: linear-gradient(90deg, var(--ground) 38%, transparent 60%); opacity: var(--quiet, 0); }
+  .is-3d ol { position: relative; z-index: 1; padding: 62vh 0 20vh; }
+  .is-3d .stop { padding: 0; }
+  .is-3d .stop + .stop { margin-top: 62vh; }
+  .is-3d .stop .stop-text { width: 43%; }
+  .is-3d .stop h3 { font-size: clamp(3.8rem, 7.8vw, 7.2rem); }
+  .is-3d .stop h3.is-long { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+}
+
 /* ---------- Projects ---------- */
 
 .covers { display: grid; gap: 52px 32px; margin-top: 7vh; }

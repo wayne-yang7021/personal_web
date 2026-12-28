@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { trailXAt } from '../lib/trail';
+import { createGait } from './gait';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 // The iOS address bar changes the viewport height while scrolling; that is not a real resize.
@@ -60,52 +61,36 @@ const ScrollMotion = ({ scope }) => {
           });
         });
 
-        // In Experience a hiker walks the trail. The walker is sticky, so only its x follows the scroll here.
+        // In Experience a hiker walks the trail of the flat mountain; the 3D one moves by itself. The walker is sticky, so only its x follows the scroll here.
         const walker = document.querySelector('.walker');
-        const hiker = walker.querySelector('.hiker');
-        const body = walker.querySelector('.hiker-body');
-        const arm = walker.querySelector('.pole-arm');
-        const legs = [...walker.querySelectorAll('.leg')].map((leg) => ({ leg, shin: leg.querySelector('.shin') }));
-        const setHiker = gsap.quickSetter(hiker, 'css');
-        let source;
-        let trail;
-        let lastY;
-        let facing = 1;
-        let stride = 0.9;
+        if (walker) {
+          const hiker = walker.querySelector('.hiker');
+          const step = createGait(hiker);
+          const setHiker = gsap.quickSetter(hiker, 'css');
+          let source;
+          let trail;
+          let lastY;
+          let facing = 1;
 
-        const pose = () => {
-          const reach = legs.map(({ leg, shin }, index) => {
-            const phase = stride + index * Math.PI;
-            const hip = -22 * Math.sin(phase);
-            const knee = 5 + 32 * Math.max(Math.cos(phase), 0); // bends while the leg swings forward
-            leg.setAttribute('transform', `rotate(${hip.toFixed(1)} 34 66)`);
-            shin.setAttribute('transform', `rotate(${knee.toFixed(1)} 34 86)`);
-            return 20 * Math.cos((hip * Math.PI) / 180) + 22 * Math.cos(((hip + knee) * Math.PI) / 180);
-          });
-          // Keeps the lower foot on the ground.
-          body.setAttribute('transform', `translate(0 ${(42 - Math.max(...reach)).toFixed(1)})`);
-          arm.setAttribute('transform', `rotate(${(7 * Math.sin(stride)).toFixed(1)} 37 38)`);
-        };
-
-        const walk = () => {
-          const { trail: current } = walker.parentElement.dataset;
-          if (current !== source) {
-            source = current;
-            trail = JSON.parse(current);
-          }
-          const y = walker.offsetTop;
-          const moved = lastY === undefined ? 0 : y - lastY;
-          lastY = y;
-          // Unhurried: about 200px a step pair, and never faster than that even in a quick scroll.
-          stride += Math.min(Math.abs(moved) / 32, 0.13);
-          // Turns only at real bends, not at every small sway.
-          const ahead = Math.sign(moved || 1) * (trailXAt(trail, y + 50) - trailXAt(trail, y - 50));
-          if (Math.abs(ahead) > 16) facing = Math.sign(ahead);
-          const size = 0.75 + 0.55 * (y / trail.height); // nearer, so larger
-          pose();
-          setHiker({ x: trailXAt(trail, y), scaleX: facing * size, scaleY: size, visibility: 'visible' });
-        };
-        ScrollTrigger.create({ trigger: '.mountain', start: 'top bottom', end: 'bottom top', onUpdate: walk, onRefresh: walk });
+          const walk = () => {
+            const { trail: current } = walker.parentElement.dataset;
+            if (current !== source) {
+              source = current;
+              trail = JSON.parse(current);
+            }
+            const y = walker.offsetTop;
+            const moved = lastY === undefined ? 0 : y - lastY;
+            lastY = y;
+            // Unhurried: about 200px a step pair, and never faster than that even in a quick scroll.
+            step(Math.min(Math.abs(moved) / 32, 0.13));
+            // Turns only at real bends, not at every small sway.
+            const ahead = Math.sign(moved || 1) * (trailXAt(trail, y + 50) - trailXAt(trail, y - 50));
+            if (Math.abs(ahead) > 16) facing = Math.sign(ahead);
+            const size = 0.75 + 0.55 * (y / trail.height); // nearer, so larger
+            setHiker({ x: trailXAt(trail, y), scaleX: facing * size, scaleY: size, visibility: 'visible' });
+          };
+          ScrollTrigger.create({ trigger: '.mountain', start: 'top bottom', end: 'bottom top', onUpdate: walk, onRefresh: walk });
+        }
 
         // Each nearer ridge rises over the section behind it.
         gsap.utils.toArray('.band > .edge').forEach((edge) => {
