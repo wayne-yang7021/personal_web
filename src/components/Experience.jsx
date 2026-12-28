@@ -1,85 +1,84 @@
-import React from 'react';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import Ridge from './Ridge';
+import ExperienceObject from './ExperienceObject';
+import Hiker from './Hiker';
+import { peakPath, peakShadePath } from '../lib/ridge';
+import { trailPath } from '../lib/trail';
+import { experience } from '../data/site';
+
+const SEEDS = [0, 4.6, 0.9, 5.4]; // one skyline for each stop; the first has the peak instead
+
+// Measures the stops and leads the trail past each of them, on the side without text.
+const useTrail = (mountain) => {
+  const [trail, setTrail] = useState(null);
+
+  useLayoutEffect(() => {
+    const element = mountain.current;
+    const measure = () => {
+      const box = element.getBoundingClientRect();
+      const isWide = box.width >= 800;
+      const points = [[box.width / 2, 0]];
+      element.querySelectorAll('.stop-text').forEach((text, index) => {
+        const body = text.parentElement.getBoundingClientRect();
+        const { top, bottom } = text.getBoundingClientRect();
+        const fromSide = isWide ? body.width * 0.44 : 20;
+        const x = index % 2 === 0 ? body.right - fromSide : body.left + fromSide;
+        // Straight on for a little below the text, so that the hiker's head is clear of it before the trail turns.
+        points.push([x - box.left, top - box.top], [x - box.left, bottom - box.top + 60]);
+      });
+      points.push([box.width / 2, box.height]);
+      setTrail({ points, sway: isWide ? box.width * 0.014 : 5, width: box.width, height: box.height, widths: isWide ? [6, 40] : [5, 24] });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [mountain]);
+
+  return trail;
+};
 
 const Experience = () => {
-  const experienceData = [
-    {
-      role: "HR Tech Intern",
-      organization: "HTC",
-      duration: "July 2025 – May 2026",
-      description: [
-        "Built and deployed a full-stack automated retrieval system on Microsoft Azure, cutting manual data search time by 50 percents.",
-        "Led Python training program for HR staff, trained 30+ non-technical colleagues and enabled them to perform data analysis independently."
-      ],
-      location: "Taipei, Taiwan"
-    },
-    {
-      role: "Research Student",
-      organization: "CHLab, National Taiwan University",
-      duration: "Jan 2025 – Dec 2025",
-      description: [
-        "Developed a visual product placement pipeline using object detection, depth estimation (MiDaS), VLM-based reasoning, and a diffusion model to generate structured scene representations and predict optimal insertion points based on context, occlusion, and lighting."
-      ],
-      location: "Taipei, Taiwan"
-    },
-    {
-      role: "Software Engineering Intern",
-      organization: "ASJade Technology",
-      duration: "Jan 2025 – Jun 2025",
-      description: [
-        "Developed a full-stack LLM-powered AI assistant for EV charging station management, enabling real-time natural language queries across 100+ sites and reducing system monitoring time by 30%.",
-        "Demonstrated solution at Computex / E-Mobility Taiwan / ACT Expo, engaging 250+ visitors, and supporting technical Q&A and communicating system design to industry partners."
-      ],
-      location: "Taipei, Taiwan"
-    }
-  ];
+  const mountain = useRef(null);
+  const trail = useTrail(mountain);
 
   return (
-    <section id="experience" className="py-24 relative z-10">
-      <div className="container mx-auto px-6">
-        <h2 className="section-heading animated-section">Experience</h2>
-        
-        <div className="max-w-4xl mx-auto relative">
-          {/* Vertical line timeline */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-transparent -ml-px hidden md:block"></div>
-          
-          <div className="space-y-12">
-            {experienceData.map((exp, index) => (
-              <div key={index} className={`relative flex flex-col md:flex-row items-center ${index % 2 === 0 ? 'md:flex-row-reverse' : ''} animated-section`}>
-                
-                {/* Timeline Dot */}
-                <div className="hidden md:flex absolute left-1/2 -ml-3 w-6 h-6 rounded-full bg-dark-bg border-4 border-primary z-10 items-center justify-center shadow-[0_0_15px_rgba(56,189,248,0.5)]">
-                  <div className="w-2 h-2 rounded-full bg-white animate-pulse"></div>
-                </div>
-
-                {/* Content Card */}
-                <div className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:pl-10' : 'md:pr-10'}`}>
-                  <div className="card hover:scale-[1.02] transition-transform duration-300">
-                    <h3 className="text-xl font-bold text-white mb-2">{exp.role}</h3>
-                    <p className="text-primary font-medium mb-4">{exp.organization}</p>
-                    
-                    <div className="flex flex-col sm:flex-row sm:items-center text-xs text-medium-text mb-4 space-y-2 sm:space-y-0">
-                      <div className="flex items-center mr-4">
-                        <Calendar size={14} className="mr-1.5 text-secondary" />
-                        <span>{exp.duration}</span>
-                      </div>
-                    </div>
-                    
-                    <ul className="space-y-2 text-sm text-light-text/80">
-                      {exp.description.map((point, pointIndex) => (
-                        <li key={pointIndex} className="flex items-start">
-                          <span className="text-primary mr-2 mt-1">▹</span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                
-              </div>
-            ))}
-          </div>
+    <section id="experience" className="experience">
+      <div className="band is-1 experience-intro">
+        <div className="wrap split">
+          <h2 className="approach">Experience</h2>
+          <p className="lead">The summit is my most recent work. Follow the trail down to 2023, where it started.</p>
         </div>
+      </div>
+      <div ref={mountain} className="mountain">
+        <svg className="peak" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d={peakPath} />
+          <path className="peak-shade" d={peakShadePath} />
+        </svg>
+        <ol>
+          {experience.map((job, index) => (
+            <li key={job.organization} className={`stop is-${index + 1}`}>
+              {index > 0 && <Ridge seed={SEEDS[index % SEEDS.length]} />}
+              <div className="wrap stop-body">
+                <div className="stop-text">
+                  <ExperienceObject name={job.object} />
+                  <h3 className={job.organization.length > 20 ? 'is-long' : undefined}>{job.organization}</h3>
+                  <p className="stop-role">{job.role}<br />{job.dates}</p>
+                  <div className="stop-story">{job.story.map((text) => <p key={text}>{text}</p>)}</div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {trail && (
+          <div className="trail" data-trail={JSON.stringify(trail)} aria-hidden="true">
+            <svg width={trail.width} height={trail.height}><path d={trailPath(trail, trail.height, trail.widths)} /></svg>
+            <svg className="flag" viewBox="0 0 60 90"><path className="pole" d="M27 0h6v90h-6z" /><path className="o-hot" d="M33 4l27 13-27 13z" /></svg>
+            <div className="walker">
+              <Hiker />
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

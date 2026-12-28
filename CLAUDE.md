@@ -5,9 +5,16 @@
 ## 專案現況
 
 - **Vite 5 + React 18 + Tailwind CSS 3，JavaScript（`.jsx`），單頁式網站。目前不是 Next.js**：Git 歷史中曾有 Next.js 版本，後來改回 Vite。未經使用者同意不要遷移框架。
-- 入口 `src/main.jsx` → `src/App.jsx`；各區塊在 `src/components/`；全域樣式在 `src/index.css`；色彩、字型、keyframes 在 `tailwind.config.js`。
-- 進場動畫：`App.jsx` 的 IntersectionObserver 為 `.animated-section` 加上 `is-visible`。
-- 尚未安裝 GSAP；第一次真正需要時才安裝 `gsap` 與 `@gsap/react`。
+- 入口 `src/main.jsx` → `src/App.jsx`；各區塊在 `src/components/`。**所有關於使用者的事實文字集中在 `src/data/site.js`**（專案、經歷、學歷、聯絡方式、筆記），首頁與履歷頁共用。
+- 履歷頁：`resume.html` → `src/resume.jsx` → `src/components/Resume.jsx`，樣式在 `src/resume.css`（含列印版）。改動事實後要重新產生 `public/Tung-Wei-Yang-CV.pdf`：建置後用 Chromium 開啟 `resume.html`，以 `page.pdf({ preferCSSPageSize: true, printBackground: true })` 輸出，確認仍是兩頁。
+- 不要提交使用者上傳的原始履歷 PDF 或電話號碼（公開 Repository）。
+- 專案封面在 `public/projects/`，目前是暫用插圖；換照片時改 `site.js` 的 `cover`。
+- Experience 是一座山：`site.js` 的 `experience` 由新到舊排列，山頂最新、山腳最舊。山路由 `src/lib/trail.js` 依各站位置計算，登山者（`Hiker.jsx`）的步伐在 `ScrollMotion.jsx`。經歷的首頁文字是 `story`，履歷文字是 `points`；CHLab 放在 `research`，不在 `experience`。
+- Experiments 是產品置入的概念動畫（SVG 加 CSS 循環），不是研究系統的輸出，文案要維持這個說明。
+- 設計概念「景深」：頁面由遠到近，越往下越近。色彩 token 是 `src/index.css` 開頭的 CSS 變數，`.is-depth` 是同一組 token 的深度圖配色；新增顏色時兩組都要給值。
+- 字型自行託管於 `public/fonts/`（Big Shoulders Display 900、Hanken Grotesk，拉丁字元）。
+- 捲動動畫集中在 `src/motion/ScrollMotion.jsx`（GSAP ScrollTrigger），首屏後才載入；載入失敗時頁面仍須完整可讀。
+- `notes` 為空時不顯示筆記。沒有真實內容的區塊不要放佔位文字。
 
 | 指令 | 用途 |
 | --- | --- |
@@ -19,8 +26,8 @@
 已知問題（修正前先徵得同意）：
 
 - `npm run lint` 會失敗，因為專案沒有 ESLint 設定檔。
-- 尚未支援 `prefers-reduced-motion`；`.animated-section` 與 `.card` 使用 `transition: all`。
-- 同時存在 `package-lock.json` 與 `yarn.lock`；一律使用 npm，不要更新 `yarn.lock`。
+- 同時存在 `package-lock.json` 與 `yarn.lock`；一律使用 npm，不要更新 `yarn.lock`。`vercel.json` 已指定 `npm ci`。
+- 已納入 Git 的 `dist/` 不是最新版本，Vercel 會自行建置。
 
 ## Skills
 

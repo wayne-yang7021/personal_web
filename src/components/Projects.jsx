@@ -1,95 +1,102 @@
-import React from 'react';
-import { Github, ExternalLink, FolderGit2 } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import Ridge from './Ridge';
+import { projects } from '../data/site';
+
+const SHARED = 'project-cover'; // the cover that turns into the picture on the project's own page
+
+// Runs `change` as a view transition where the browser has them (Safari 18, Chrome), and plainly elsewhere.
+const withTransition = (change) => {
+  const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || isCalm) {
+    change();
+    return Promise.resolve();
+  }
+  return document.startViewTransition(change).finished.catch(() => {});
+};
 
 const Projects = () => {
-  const projectsData = [
-    {
-      title: "NativeCloud-HR",
-      description: "Scalable Access & Attendance System. Developed an HR system for TSMC that tracks clock-in/out events of 1000+ employees in real time using Kafka message queues for reliable log streaming. Implemented RESTful APIs with role-based access control, containerized the service with Docker, and deployed on GCP for scalability and maintainability.",
-      tools: ["Go", "Kafka", "PostgreSQL", "RESTful APIs", "Docker", "GCP"],
-      githubLink: "https://github.com/NativeCloud-HR",
-      liveLink: null,
-      color: "from-blue-500/10 to-cyan-500/10",
-      accent: "text-cyan-400"
-    },
-    {
-      title: "IMAZON - E-commerce Website",
-      description: "Developed an E-commerce platform inspired by Amazon, featuring product browsing, shopping cart management, and user authentication. Implemented a responsive and user-friendly interface.",
-      tools: ["TypeScript", "Tailwind CSS", "PostgreSQL", "Next.js", "GitHub"],
-      githubLink: null,
-      liveLink: null,
-      color: "from-amber-500/10 to-orange-500/10",
-      accent: "text-amber-400"
-    },
-    {
-      title: "Generative AI Energy Management System",
-      description: "Developed a generative AI chatbot with AWS services (Bedrock, Lambda) to assist ADVENTECH in detecting and managing electricity usage for buildings.",
-      tools: ["Python", "Streamlit", "AWS Bedrock", "AWS Lambda"],
-      githubLink: null,
-      liveLink: null,
-      color: "from-emerald-500/10 to-teal-500/10",
-      accent: "text-emerald-400"
-    },
-    {
-      title: "Hate-Speech-Classification Platform",
-      description: "Developed a machine learning platform (LinearSVC, Naive Bayes) to classify and analyze hate speech in text, enhancing online community safety. Designed an interactive web interface.",
-      tools: ["Python", "Flask", "Scikit-learn", "HTML/CSS"],
-      githubLink: null,
-      liveLink: null,
-      color: "from-indigo-500/10 to-purple-500/10",
-      accent: "text-indigo-400"
-    }
-  ];
+  const dialog = useRef(null);
+  const covers = useRef([]);
+  const openIndex = useRef(null);
+  const [index, setIndex] = useState(0);
+  const project = projects[index];
+
+  const open = (next) => {
+    const cover = covers.current[next];
+    cover.style.viewTransitionName = SHARED;
+    openIndex.current = next;
+    // The back button, or a swipe back on a phone, then closes the project.
+    window.history.pushState({ project: next }, '');
+    withTransition(() => {
+      cover.style.viewTransitionName = '';
+      flushSync(() => setIndex(next));
+      dialog.current.showModal();
+      dialog.current.scrollTop = 0;
+    });
+  };
+
+  const hide = useCallback(() => {
+    if (openIndex.current === null) return;
+    const cover = covers.current[openIndex.current];
+    openIndex.current = null;
+    withTransition(() => {
+      dialog.current.close();
+      cover.style.viewTransitionName = SHARED;
+    }).then(() => {
+      cover.style.viewTransitionName = '';
+    });
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('popstate', hide);
+    return () => window.removeEventListener('popstate', hide);
+  }, [hide]);
+
+  const close = () => window.history.back();
 
   return (
-    <section id="projects" className="py-24 relative z-10">
-      <div className="container mx-auto px-6">
-        <h2 className="section-heading animated-section">Featured Projects</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {projectsData.map((project, index) => (
-            <div 
-              key={index} 
-              className={`card group animated-section flex flex-col bg-gradient-to-br ${project.color}`}
-              style={{ transitionDelay: `${index * 150}ms` }}
-            >
-              <div className="flex justify-between items-start mb-6">
-                <div className="p-3 bg-white/5 rounded-xl border border-white/10 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-300">
-                  <FolderGit2 size={28} className={project.accent} />
-                </div>
-                <div className="flex space-x-3">
-                  {project.githubLink && (
-                    <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="text-medium-text hover:text-white transition-colors" aria-label="GitHub">
-                      <Github size={22} />
-                    </a>
-                  )}
-                  {project.liveLink && (
-                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="text-medium-text hover:text-white transition-colors" aria-label="Live Demo">
-                      <ExternalLink size={22} />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors">{project.title}</h3>
-              <p className="text-medium-text mb-8 text-sm leading-relaxed flex-grow">{project.description}</p>
-              
-              <div className="mt-auto pt-6 border-t border-white/10">
-                <ul className="flex flex-wrap gap-2">
-                  {project.tools.map((tool, toolIndex) => (
-                    <li
-                      key={toolIndex}
-                      className="text-xs font-mono text-light-text bg-black/20 px-2 py-1 rounded border border-white/5"
-                    >
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+    <section id="projects" className="band is-2">
+      <Ridge seed={3.2} />
+      <div className="wrap">
+        <h2 className="section-title">Selected projects</h2>
+        <ul className="covers">
+          {projects.map((item, i) => (
+            <li key={item.title}>
+              <button type="button" className="cover" aria-haspopup="dialog" onClick={() => open(i)}>
+                <span className="cover-frame">
+                  <img ref={(element) => { covers.current[i] = element; }} src={item.cover} alt="" width="1200" height="900" loading="lazy" decoding="async" />
+                </span>
+                <span className="cover-title">{item.title}</span>
+                <span className="cover-info">
+                  <span>{item.summary}</span>
+                  <span className="cover-tools">{item.tools.join(', ')}</span>
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
+
+      <dialog
+        ref={dialog}
+        className="project-page"
+        aria-labelledby="project-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          close();
+        }}
+      >
+        <button type="button" className="button project-close" onClick={close}>Close</button>
+        <img src={project.cover} alt="" width="1200" height="900" />
+        <div className="project-text">
+          <h2 id="project-title">{project.title}</h2>
+          {project.points.map((point) => <p key={point}>{point}</p>)}
+          <h3>Built with</h3>
+          <p>{project.tools.join(', ')}</p>
+          {project.link && <a className="text-link" href={project.link}>{project.title} on GitHub</a>}
+        </div>
+      </dialog>
     </section>
   );
 };

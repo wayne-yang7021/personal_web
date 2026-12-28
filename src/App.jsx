@@ -1,58 +1,54 @@
-import React, { useEffect } from 'react';
-import Header from './components/Header';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
 import Experience from './components/Experience';
-import Articles from './components/Articles';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Research from './components/Research';
+import Experiments from './components/Experiments';
 import Contact from './components/Contact';
-import Footer from './components/Footer';
+import Menu from './components/Menu';
 
-function App() {
+// GSAP loads after the first paint, so it never delays the page itself.
+// If it cannot load, the page stays as it is, without scroll motion.
+const ScrollMotion = lazy(() => import('./motion/ScrollMotion').catch(() => ({ default: () => null })));
+
+const App = () => {
+  const root = useRef(null);
+  const [isDepth, setIsDepth] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => setIsReady(true), []);
+
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-      }
-    );
+    const color = isDepth ? '#140b34' : '#dbe8a2';
+    document.querySelector('meta[name="theme-color"]').content = color;
+    document.documentElement.style.backgroundColor = color;
+  }, [isDepth]);
 
-    const sections = document.querySelectorAll('.animated-section');
-    sections.forEach((section) => observer.observe(section));
-
-    return () => sections.forEach((section) => observer.unobserve(section));
-  }, []);
+  const toggleDepth = () => setIsDepth((on) => !on);
 
   return (
-    <div className="flex flex-col min-h-screen relative overflow-hidden bg-dark-bg text-light-text">
-      {/* Animated Background Blobs */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="bg-blob w-96 h-96 bg-primary/20 rounded-full top-[-10%] left-[-10%] mix-blend-screen"></div>
-        <div className="bg-blob w-[30rem] h-[30rem] bg-secondary/10 rounded-full top-[40%] right-[-10%] mix-blend-screen" style={{animationDelay: "2s"}}></div>
-        <div className="bg-blob w-[40rem] h-[40rem] bg-indigo-500/10 rounded-full bottom-[-20%] left-[20%] mix-blend-screen" style={{animationDelay: "4s"}}></div>
-      </div>
-
-      <Header />
-      <main className="flex-grow z-10">
-        <Hero />
+    <div ref={root} className={isDepth ? 'site is-depth' : 'site'}>
+      <a className="skip-link" href="#about">Skip to content</a>
+      <Menu isDepth={isDepth} onToggleDepth={toggleDepth} />
+      <main>
+        <Hero isDepth={isDepth} onToggleDepth={toggleDepth} />
         <About />
-        <Skills />
-        <Projects />
         <Experience />
-        <Articles />
+        <Projects />
+        <Skills />
+        <Research />
+        <Experiments />
         <Contact />
       </main>
-      <Footer />
+      {isReady && (
+        <Suspense fallback={null}>
+          <ScrollMotion scope={root} />
+        </Suspense>
+      )}
     </div>
   );
-}
+};
 
 export default App;
