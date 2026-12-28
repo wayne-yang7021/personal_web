@@ -8,7 +8,7 @@ const About = () => (
     <div className="wrap">
       <div className="split">
         <h2 className="approach">About</h2>
-        <div>
+        <div className="reading">
           <p className="lead">I’m Wayne, an Information Management graduate from National Taiwan University with a strong interest in AI and software engineering.</p>
           <p>Through internships and undergraduate research, I’ve worked on AI applications, full-stack development, and computer vision. I enjoy exploring new technologies, experimenting with ideas, and figuring out how to turn them into something people can actually use.</p>
           <p>I’m always curious about what’s possible with technology and excited to take on new challenges.</p>

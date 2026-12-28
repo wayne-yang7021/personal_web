@@ -16,7 +16,7 @@ const Research = () => (
     <div className="wrap">
       <div className="split">
         <h2 className="approach">{notes.length ? 'Research & notes' : 'Research'}</h2>
-        <div>
+        <div className="reading">
           <p className="lead">How can AI determine where a product naturally belongs in a video?</p>
           <p>At CHLab, I worked on ADSPA, an automated video product placement system that explores how computer vision and generative AI can enable personalized video advertising.</p>
           <p>My research focused on understanding the semantic context, spatial layout, and depth of a scene to determine suitable product placement locations, scale, and occlusion. I also explored diffusion-based image editing to integrate products naturally into the footage.</p>
