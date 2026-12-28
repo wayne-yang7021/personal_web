@@ -1,5 +1,5 @@
 // The trail in Experience. It runs through `points` ([x, y], from top to bottom) and only ever goes down,
-// so its position is one x for every y. That lets the drawing and the walking cat share one function.
+// so its position is one x for every y. That lets the drawing and the hiker share one function.
 const smooth = (t) => t * t * (3 - 2 * t);
 
 export const trailXAt = ({ points, sway }, y) => {

@@ -315,9 +315,15 @@ html {
 .trail > svg { position: absolute; top: 0; left: 0; max-width: none; fill: var(--trail); transition: fill var(--recolor); }
 .trail > .flag { top: -62px; left: 50%; width: 44px; height: 66px; margin-left: -22px; }
 .flag .pole { fill: var(--ink); }
-/* The cat stays at one height on the screen while the mountain moves past it. ScrollMotion shows it. */
+/* The hiker stays at one height on the screen while the mountain moves past. ScrollMotion shows and moves them. */
 .walker { position: -webkit-sticky; position: sticky; top: 58vh; height: 0; visibility: hidden; }
-.walking-cat { position: absolute; bottom: 0; left: -24px; width: 48px; height: auto; max-width: none; overflow: visible; fill: var(--ink); transform-origin: 50% 100%; }
+.hiker { position: absolute; bottom: -4px; left: -19px; width: 38px; height: auto; max-width: none; overflow: visible; fill: var(--ink); transform-origin: 50% 100%; }
+.hiker .leg > path, .hiker .shin > path:first-child, .torso, .arm, .hiker .pole, .pack-roll { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.hiker .torso { stroke-width: 15; }
+.hiker .arm { stroke-width: 6; }
+.hiker .pole { stroke-width: 3; }
+.hiker .pack-roll { stroke-width: 6; }
+.hiker .pack, .hiker .hat { fill: var(--o-hot); }
 .o-ground { fill: var(--o-ink); opacity: 0.16; }
 .o-ink { fill: var(--o-ink); }
 .o-light { fill: var(--o-light); }
@@ -333,7 +339,7 @@ html {
   .stop h3 { font-size: clamp(4.6rem, 9vw, 8.2rem); }
   .stop h3.is-long { font-size: clamp(3rem, 5.4vw, 4.9rem); }
   .stop-object { position: absolute; top: 50%; left: 70%; width: clamp(130px, 15vw, 210px); margin: 0; transform: translateY(-50%); }
-  .walking-cat { left: -33px; width: 66px; }
+  .hiker { left: -27px; width: 54px; }
   .stop:nth-child(even) .stop-object { right: 70%; left: auto; }
 }
 

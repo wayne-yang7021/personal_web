@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import Ridge from './Ridge';
 import ExperienceObject from './ExperienceObject';
+import Hiker from './Hiker';
 import { peakPath, peakShadePath } from '../lib/ridge';
 import { trailPath } from '../lib/trail';
 import { experience } from '../data/site';
@@ -22,7 +23,8 @@ const useTrail = (mountain) => {
         const { top, bottom } = text.getBoundingClientRect();
         const fromSide = isWide ? body.width * 0.44 : 20;
         const x = index % 2 === 0 ? body.right - fromSide : body.left + fromSide;
-        points.push([x - box.left, top - box.top], [x - box.left, bottom - box.top]);
+        // Straight on for a little below the text, so that the hiker's head is clear of it before the trail turns.
+        points.push([x - box.left, top - box.top], [x - box.left, bottom - box.top + 60]);
       });
       points.push([box.width / 2, box.height]);
       setTrail({ points, sway: isWide ? box.width * 0.014 : 5, width: box.width, height: box.height, widths: isWide ? [6, 40] : [5, 24] });
@@ -73,9 +75,7 @@ const Experience = () => {
             <svg width={trail.width} height={trail.height}><path d={trailPath(trail, trail.height, trail.widths)} /></svg>
             <svg className="flag" viewBox="0 0 60 90"><path className="pole" d="M27 0h6v90h-6z" /><path className="o-hot" d="M33 4l27 13-27 13z" /></svg>
             <div className="walker">
-              <svg className="walking-cat" viewBox="0 0 100 74">
-                <path d="M22 72V46Q6 40 5 22 4 8 13 4q5 0 3 6-5 14 9 20h37l3-17 7 7h9l7-7 2 17q0 11-11 13v29h-8V52H38v20h-7V54l-2 18z" />
-              </svg>
+              <Hiker />
             </div>
           </div>
         )}
