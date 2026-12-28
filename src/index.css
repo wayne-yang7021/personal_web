@@ -528,11 +528,20 @@ html {
 .method strong { color: #dbe8a2; font-weight: 650; }
 .project-text h3 + p { margin-top: 4px; }
 .project-text .text-link { margin-top: 14px; }
-html:has(.project-page[open]) { overflow: hidden; }
+/* The color also fills the strip some phones keep free for the camera. It has to win over the one App sets for each section. */
+html:has(.project-page[open]) { overflow: hidden; background-color: #08262e !important; }
 @media (min-width: 900px) {
   .project-page[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
   .project-page > img { position: sticky; top: 0; height: 100vh; }
   .project-text { align-self: center; padding: 100px 9% 60px; }
+}
+/* Phones on their side: the whole picture stays on the left while the text scrolls beside it. */
+@media (min-width: 560px) and (max-height: 500px) {
+  .project-page[open] { display: grid; grid-template-columns: 42% 1fr; align-items: start; }
+  .project-page > img { --size: min(38vw, 80vh); position: sticky; top: calc(50vh - var(--size) * 0.375); top: calc(50dvh - var(--size) * 0.375); width: var(--size); height: auto; margin-left: auto; }
+  .project-text { align-self: start; padding: 28px 6% 40px 7%; }
+  .site .project-text h2 { margin-bottom: 14px; padding-right: 96px; font-size: 2.9rem; }
+  .site .project-subtitle { font-size: 1.1875rem; }
 }
 ::view-transition-group(project-cover) { animation-duration: 440ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
 ::view-transition-old(project-cover), ::view-transition-new(project-cover) { height: 100%; object-fit: cover; }
