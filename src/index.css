@@ -68,13 +68,13 @@
 .is-depth .band.is-5 { --ground: #f7e65a; --ink: #140b34; --accent: #8c1d4f; }
 
 /* The mountain of Experience, between About and Projects: far at the summit, near at the foot */
-.mountain { --ink: #08262e; --o-ink: #08262e; --o-light: #fff8d8; --o-soft: #a5cb8d; --o-hot: #ff4a1c; --trail: #fff8d8; --shade: #a5cb8d; }
+.mountain { --ink: #08262e; --o-ink: #08262e; --o-light: #fff8d8; --o-soft: #a5cb8d; --o-hot: #ff4a1c; --print-ink: #0f444a; --trail: #fff8d8; --shade: #a5cb8d; }
 .mountain, .stop.is-1 { --ground: #bcd796; }
 .stop.is-2 { --ground: #a6cb90; }
 .stop.is-3 { --ground: #90bf8b; }
 .stop.is-4 { --ground: #7bb385; }
 .stop.is-5 { --ground: #65a780; }
-.is-depth .mountain { --ink: #fbeedd; --o-ink: #08051a; --o-light: #fcd27a; --o-soft: #b5324f; --o-hot: #f1711f; --trail: #fcb13a; --shade: #1f0e49; }
+.is-depth .mountain { --ink: #fbeedd; --o-ink: #08051a; --o-light: #fcd27a; --o-soft: #b5324f; --o-hot: #f1711f; --print-ink: #3b0f6f; --trail: #fcb13a; --shade: #1f0e49; }
 .is-depth .mountain, .is-depth .stop.is-1 { --ground: #2d0f5c; }
 .is-depth .stop.is-2 { --ground: #3c1165; }
 .is-depth .stop.is-3 { --ground: #4b146a; }
@@ -336,10 +336,61 @@ html {
 .stop-story p + p { margin-top: 0.8em; }
 .stop-object { display: block; width: 84px; height: auto; margin-bottom: 20px; overflow: visible; }
 
-/* One photo fills the width. Two share a row where there is room, and of three the first is large. */
-.stop-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; margin-top: 24px; }
-.stop-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 5px solid #fff8d8; }
-.stop-photos img:first-child:not(:nth-last-child(2)) { grid-column: 1 / -1; }
+/* Photos are small prints in the two inks of the drawings, and show their own colors when opened. */
+.prints { display: grid; gap: 16px; width: 100%; max-width: 420px; margin-top: 28px; text-align: left; }
+.prints.is-single { grid-template-columns: 58% 1fr; gap: 20px; align-items: end; }
+.prints-stack { display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; }
+.print {
+  position: relative;
+  isolation: isolate;
+  grid-row: 1;
+  grid-column: 1 / 8;
+  border: 5px solid var(--o-light);
+  background: var(--o-light);
+  box-shadow: 5px 6px 0 rgb(8 38 46 / 0.16);
+  transform: rotate(-2.5deg);
+  transition: transform 200ms var(--ease-out);
+}
+.print + .print { grid-column: 6 / 13; margin-top: 54px; transform: rotate(2.5deg); }
+.is-single .print { grid-column: 1 / -1; }
+.print img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; }
+.print::after { content: ''; position: absolute; inset: 0; background: var(--print-ink); mix-blend-mode: lighten; }
+.prints-caption { text-wrap: balance; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.prints-more { display: block; margin-top: 4px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.prints:active .print { transform: scale(0.97) rotate(-2.5deg); }
+.prints:active .print + .print { transform: scale(0.97) rotate(2.5deg); }
+@media (min-width: 1100px) {
+  .prints { max-width: 460px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .prints:hover .print, .prints:hover .print + .print { transform: none; }
+}
+
+.photo-view {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(76px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: #08262e;
+  color: #f3f8df;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.photo-view[open] { display: grid; align-content: center; justify-items: center; gap: 16px; }
+.photo-view-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.photo-view img { width: min(100%, 96vh); height: auto; }
+.photo-view p { font-weight: 600; }
+@media (min-width: 560px) {
+  .photo-view img:not(:only-child) { flex: 0 1 calc(50% - 6px); min-width: 0; }
+}
+@media (max-height: 500px) {
+  /* Room for the Close button beside the photos. */
+  .photo-view { padding: 16px calc(104px + env(safe-area-inset-right)) 12px; }
+  .photo-view[open] { gap: 8px; }
+}
 
 .trail { position: absolute; inset: 0; pointer-events: none; }
 .trail > svg { position: absolute; top: 0; left: 0; max-width: none; fill: var(--trail); transition: fill var(--recolor); }
@@ -531,7 +582,7 @@ html {
 .project-text h3 + p { margin-top: 4px; }
 .project-text .text-link { margin-top: 14px; }
 /* The color also fills the strip some phones keep free for the camera. It has to win over the one App sets for each section. */
-html:has(.project-page[open]) { overflow: hidden; background-color: #08262e !important; }
+html:has(.project-page[open], .photo-view[open]) { overflow: hidden; background-color: #08262e !important; }
 @media (min-width: 900px) {
   .project-page[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
   .project-page > img { position: sticky; top: 0; height: 100vh; }
