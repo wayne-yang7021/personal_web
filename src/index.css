@@ -68,16 +68,18 @@
 .is-depth .band.is-5 { --ground: #f7e65a; --ink: #140b34; --accent: #8c1d4f; }
 
 /* The mountain of Experience, between About and Projects: far at the summit, near at the foot */
-.mountain { --ink: #08262e; --o-ink: #08262e; --o-light: #fff8d8; --o-soft: #a5cb8d; --o-hot: #ff4a1c; --trail: #fff8d8; --shade: #a5cb8d; }
+.mountain { --ink: #08262e; --o-ink: #08262e; --o-light: #fff8d8; --o-soft: #a5cb8d; --o-hot: #ff4a1c; --sign-frame: #08262e; --sign-far: #8fbd86; --sign-near: #5f9f7c; --sign-tree: #1f6d64; --sign-tree-far: #2b7d68; --trail: #fff8d8; --shade: #a5cb8d; }
 .mountain, .stop.is-1 { --ground: #bcd796; }
-.stop.is-2 { --ground: #9fc78c; }
-.stop.is-3 { --ground: #82b786; }
-.stop.is-4 { --ground: #65a780; }
-.is-depth .mountain { --ink: #fbeedd; --o-ink: #08051a; --o-light: #fcd27a; --o-soft: #b5324f; --o-hot: #f1711f; --trail: #fcb13a; --shade: #1f0e49; }
+.stop.is-2 { --ground: #a6cb90; }
+.stop.is-3 { --ground: #90bf8b; }
+.stop.is-4 { --ground: #7bb385; }
+.stop.is-5 { --ground: #65a780; }
+.is-depth .mountain { --ink: #fbeedd; --o-ink: #08051a; --o-light: #fcd27a; --o-soft: #b5324f; --o-hot: #f1711f; --sign-frame: #fcd27a; --sign-far: #561470; --sign-near: #8c2369; --sign-tree: #f1711f; --sign-tree-far: #d2433b; --trail: #fcb13a; --shade: #1f0e49; }
 .is-depth .mountain, .is-depth .stop.is-1 { --ground: #2d0f5c; }
-.is-depth .stop.is-2 { --ground: #421070; }
-.is-depth .stop.is-3 { --ground: #561470; }
-.is-depth .stop.is-4 { --ground: #6a1970; }
+.is-depth .stop.is-2 { --ground: #3c1165; }
+.is-depth .stop.is-3 { --ground: #4b146a; }
+.is-depth .stop.is-4 { --ground: #5b166d; }
+.is-depth .stop.is-5 { --ground: #6a1970; }
 
 /* ---------- Base ---------- */
 
@@ -334,10 +336,46 @@ html {
 .stop-story p + p { margin-top: 0.8em; }
 .stop-object { display: block; width: 84px; height: auto; margin-bottom: 20px; overflow: visible; }
 
-/* One photo fills the width; with more, the first is large and the rest share a row. */
-.stop-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 24px; }
-.stop-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 5px solid #fff8d8; }
-.stop-photos img:first-child:not(:nth-last-child(2)) { grid-column: 1 / -1; }
+/* Photos keep their own colors. The dark frame, the hill and the trees make them part of the mountain. */
+.signs { display: block; width: 100%; max-width: 380px; margin-top: 26px; text-align: left; }
+.signs-scene { position: relative; display: block; width: 100%; transition: transform 140ms var(--ease-out); }
+.signs-scene > * { position: absolute; display: block; }
+.signs-scene > svg { inset: 0; width: 100%; height: 100%; }
+.signs-scene > img { height: auto; }
+.sign-far { fill: var(--sign-far); }
+.sign-near { fill: var(--sign-near); }
+.sign-frame { fill: var(--sign-frame); }
+.sign-tree { fill: var(--sign-tree); }
+.sign-tree:nth-child(odd) { fill: var(--sign-tree-far); }
+.signs-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 10px; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.signs-more { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.signs:active .signs-scene { transform: scale(0.98); }
+
+.photo-view {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(76px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: #08262e;
+  color: #f3f8df;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.photo-view[open] { display: grid; align-content: center; justify-items: center; gap: 16px; }
+.photo-view-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.photo-view img { width: min(100%, 96vh); height: auto; }
+.photo-view p { font-weight: 600; }
+@media (min-width: 560px) {
+  .photo-view img:not(:only-child) { flex: 0 1 calc(50% - 6px); min-width: 0; }
+}
+@media (max-height: 500px) {
+  /* Room for the Close button beside the photos. */
+  .photo-view { padding: 16px calc(104px + env(safe-area-inset-right)) 12px; }
+  .photo-view[open] { gap: 8px; }
+}
 
 .trail { position: absolute; inset: 0; pointer-events: none; }
 .trail > svg { position: absolute; top: 0; left: 0; max-width: none; fill: var(--trail); transition: fill var(--recolor); }
@@ -529,7 +567,7 @@ html {
 .project-text h3 + p { margin-top: 4px; }
 .project-text .text-link { margin-top: 14px; }
 /* The color also fills the strip some phones keep free for the camera. It has to win over the one App sets for each section. */
-html:has(.project-page[open]) { overflow: hidden; background-color: #08262e !important; }
+html:has(.project-page[open], .photo-view[open]) { overflow: hidden; background-color: #08262e !important; }
 @media (min-width: 900px) {
   .project-page[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
   .project-page > img { position: sticky; top: 0; height: 100vh; }

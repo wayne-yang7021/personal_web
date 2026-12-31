@@ -25,6 +25,15 @@ const DRAWINGS = {
       <circle className="o-light" cx="60" cy="48" r="17" />
     </>
   ),
+  board: (
+    <>
+      <path className="o-ink" d="M56 0h8v20h-8zM30 98h10L26 150H16zM80 98h10l14 52H94z" />
+      <path className="o-ink" d="M6 14h108v90H6z" />
+      <path className="o-soft" d="M14 22h92v74H14z" />
+      <path className="o-line is-light" d="M46 38q-9 0-9 8v5q0 8-8 8 8 0 8 8v5q0 8 9 8M74 38q9 0 9 8v5q0 8 8 8-8 0-8 8v5q0 8-9 8" />
+      <path className="o-hot" d="M54 45h12v10H54zM54 64h12v10H54zM2 100h116v9H2z" />
+    </>
+  ),
   chat: (
     <>
       <path className="o-ink" d="M30 30h60q8 0 8 8v104q0 8-8 8H30q-8 0-8-8V38q0-8 8-8z" />
