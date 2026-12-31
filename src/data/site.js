@@ -1,5 +1,5 @@
 // All copy that states a fact about Wayne lives here, for both the home page and the resume page.
-// Source: Wayne's CV of December 2026, plus the PDOGS dates he gave himself.
+// Source: Wayne's CV of December 2026, plus the PDOGS and teaching assistant dates he gave himself.
 // The phone number on the CV is left out on purpose: this repository is public.
 export const contact = {
   email: 'tungweiyang7021@gmail.com',
@@ -23,7 +23,6 @@ export const education = [
     points: [
       'Overall GPA 3.61/4.3; last 60 credits GPA 3.74/4.3.',
       'Relevant coursework: Cloud Native Application Development (A+), Computer Vision Practice with Deep Learning (A), Data Analysis and Machine Learning with Python (A), Data Structures and Advanced Program Design (A-).',
-      'Teaching assistant for Programming Design (C++): led tutorials for 60+ students, helped with debugging and assignments, and developed test cases for evaluation.',
     ],
   },
   {
@@ -38,7 +37,7 @@ export const education = [
 // Newest first, by end date. `kind` picks the section on the resume page; `object` picks the drawing on the home page.
 // `story` is the text on the home page, `points` the text on the resume. Keep the facts in both the same.
 // A point can also be { text, pdf }: `pdf` is a sentence that only the printed PDF shows, not the resume page.
-// `photos` appear under the story, up to three: { src: 'experience/htc-1.jpg', alt: '...', width: 1600, height: 1200 },
+// `photos` appear under the story, up to three: { src: 'experience/htc-1.webp', alt: '...', width: 1200, height: 900 },
 // with the files in public/experience/. Nothing shows while the list is empty.
 export const experience = [
   {
@@ -51,7 +50,9 @@ export const experience = [
       'At HTC, I worked on bringing AI and automation into everyday HR workflows. I developed an AI-powered assistant using Microsoft Copilot Studio, making HR information more accessible to over 1,000 employees through Microsoft Teams.',
       'I also built and deployed a full-stack reporting system using Next.js, REST APIs, and Microsoft Azure to automate data retrieval and report generation. Beyond development, I designed and taught Python courses for 30+ HR professionals to help them work with data independently.',
     ],
-    photos: [],
+    photos: [
+      { src: 'experience/htc-1.webp', alt: 'Wayne teaching a Python course to HR staff at HTC, with a slide on setting up Python', width: 1200, height: 900 },
+    ],
     points: [
       'Developed and launched an AI chatbot with Microsoft Copilot Studio, opening HR policies and information to 1,000+ employees through Microsoft Teams.',
       {
@@ -79,6 +80,21 @@ export const experience = [
   },
   {
     kind: 'work',
+    object: 'board',
+    organization: 'National Taiwan University',
+    role: 'Teaching Assistant, Programming Design',
+    dates: 'Sep 2025 to Dec 2025',
+    story: [
+      'I was a teaching assistant for Programming Design, a course in the Department of Information Management that teaches C++.',
+      'I led tutorials for more than 60 students, going through the material and exercises together. I also helped students debug their code and work through assignments, and developed the test cases used for evaluation.',
+    ],
+    photos: [
+      { src: 'experience/teaching-1.webp', alt: 'Wayne speaking into a microphone in front of students in a computer classroom', width: 1200, height: 900 },
+    ],
+    points: ['Led C++ tutorials for 60+ students, helped with debugging and assignments, and developed test cases for evaluation.'],
+  },
+  {
+    kind: 'work',
     object: 'charger',
     organization: 'ASJade Technology',
     role: 'Software Engineering Intern',
@@ -88,7 +104,10 @@ export const experience = [
       'My work focused on building an intent classification model, integrating a locally deployed LLM with charging station data, and developing an interactive map that highlights stations mentioned in the conversation.',
       'Our prototype was showcased at COMPUTEX, E-Mobility Taiwan, and ACT Expo, reaching over 250 visitors.',
     ],
-    photos: [],
+    photos: [
+      { src: 'experience/asjade-1.webp', alt: 'Three people in front of a screen running EVision at an exhibition', width: 1200, height: 900 },
+      { src: 'experience/asjade-2.webp', alt: 'Visitors gathered around the EVision demo at an exhibition booth', width: 1200, height: 900 },
+    ],
     points: [
       'Led a four-person intern team in developing EVision, a full-stack AI assistant for EV charging operators managing 100+ sites.',
       'Trained a query classifier with over 90% accuracy on test data, connected a local LLM to charging station data, and built an interactive map that highlights stations mentioned in answers.',

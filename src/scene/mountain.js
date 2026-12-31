@@ -4,7 +4,8 @@ import { buildTerrain, trailAt } from './terrain';
 // Draws the mountain with plain WebGL and walks the hiker down it as the page scrolls.
 // The hiker, the signs and the flag are the site's own SVG drawings, placed over the canvas.
 const FIELD = Math.tan((36 / 2) * (Math.PI / 180));
-const STOPS = [0.2, 0.45, 0.71, 0.96]; // where on the trail each job stands
+const FIRST_STOP = 0.2; // where on the trail the first and the last job stand, with the others evenly between
+const LAST_STOP = 0.96;
 // The same condition as the side by side layout in index.css.
 const SIDE_BY_SIDE = '(min-width: 800px), (min-width: 560px) and (max-height: 500px)';
 const mix = (a, b, t) => a + (b - a) * t;
@@ -71,6 +72,7 @@ export const startMountain = (mountain, onLost) => {
   const flag = stage.querySelector('.flag');
   const signs = [...stage.querySelectorAll('.stop-object')];
   const texts = [...mountain.querySelectorAll('.stop-text')];
+  const stops = texts.map((_, index) => mix(FIRST_STOP, LAST_STOP, index / Math.max(texts.length - 1, 1)));
   const site = mountain.closest('.site');
 
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
@@ -116,10 +118,10 @@ export const startMountain = (mountain, onLost) => {
     texts.forEach((text, index) => {
       const { top: from, bottom: to } = text.getBoundingClientRect();
       const start = from + window.scrollY - line;
-      keys.push([start, STOPS[index] - 0.012], [Math.max(to + window.scrollY - line - 60, start + 1), STOPS[index] + 0.012]);
+      keys.push([start, stops[index] - 0.012], [Math.max(to + window.scrollY - line - 60, start + 1), stops[index] + 0.012]);
     });
     // The walk ends at the last sign.
-    keys.push([top + mountain.offsetHeight, STOPS[STOPS.length - 1] + 0.012]);
+    keys.push([top + mountain.offsetHeight, LAST_STOP + 0.012]);
   };
 
   const target = () => {
@@ -135,7 +137,7 @@ export const startMountain = (mountain, onLost) => {
     const { width, height, isWide } = size;
     const point = trailAt(place);
     // Starts far enough away to see the whole mountain, then follows the hiker from downhill.
-    const near = ease(clamp(place / STOPS[0]));
+    const near = ease(clamp(place / FIRST_STOP));
     const angle = point.angle + mix(-0.5, 0.12, near);
     const distance = mix(isWide ? 47 : 40, isWide ? (height < 500 ? 12.5 : 15) : 9.3, near);
     const focus = [point.x * near, mix(7.5, point.y + 1.1, near), point.z * near];
@@ -184,7 +186,7 @@ export const startMountain = (mountain, onLost) => {
     if (walked !== 0) facing = Math.sign(ahead.x - spot.x) * Math.sign(walked) || facing;
     signs.forEach((sign, index) => {
       // Just behind the hiker, away from the text.
-      const post = trailAt(STOPS[index] - 0.026 / (0.3 + STOPS[index]));
+      const post = trailAt(stops[index] - 0.026 / (0.3 + stops[index]));
       const inward = 1 - 1.15 / post.r;
       const [x, z] = [post.x * inward, post.z * inward];
       const at = put(sign, [x, heightAt(x, z), z], 2.7, 156);

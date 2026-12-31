@@ -70,14 +70,16 @@
 /* The mountain of Experience, between About and Projects: far at the summit, near at the foot */
 .mountain { --ink: #08262e; --o-ink: #08262e; --o-light: #fff8d8; --o-soft: #a5cb8d; --o-hot: #ff4a1c; --trail: #fff8d8; --shade: #a5cb8d; }
 .mountain, .stop.is-1 { --ground: #bcd796; }
-.stop.is-2 { --ground: #9fc78c; }
-.stop.is-3 { --ground: #82b786; }
-.stop.is-4 { --ground: #65a780; }
+.stop.is-2 { --ground: #a6cb90; }
+.stop.is-3 { --ground: #90bf8b; }
+.stop.is-4 { --ground: #7bb385; }
+.stop.is-5 { --ground: #65a780; }
 .is-depth .mountain { --ink: #fbeedd; --o-ink: #08051a; --o-light: #fcd27a; --o-soft: #b5324f; --o-hot: #f1711f; --trail: #fcb13a; --shade: #1f0e49; }
 .is-depth .mountain, .is-depth .stop.is-1 { --ground: #2d0f5c; }
-.is-depth .stop.is-2 { --ground: #421070; }
-.is-depth .stop.is-3 { --ground: #561470; }
-.is-depth .stop.is-4 { --ground: #6a1970; }
+.is-depth .stop.is-2 { --ground: #3c1165; }
+.is-depth .stop.is-3 { --ground: #4b146a; }
+.is-depth .stop.is-4 { --ground: #5b166d; }
+.is-depth .stop.is-5 { --ground: #6a1970; }
 
 /* ---------- Base ---------- */
 
@@ -334,8 +336,8 @@ html {
 .stop-story p + p { margin-top: 0.8em; }
 .stop-object { display: block; width: 84px; height: auto; margin-bottom: 20px; overflow: visible; }
 
-/* One photo fills the width; with more, the first is large and the rest share a row. */
-.stop-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 24px; }
+/* One photo fills the width. Two share a row where there is room, and of three the first is large. */
+.stop-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; margin-top: 24px; }
 .stop-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 5px solid #fff8d8; }
 .stop-photos img:first-child:not(:nth-last-child(2)) { grid-column: 1 / -1; }
 

@@ -8,7 +8,7 @@ import { peakPath, peakShadePath } from '../lib/ridge';
 import { trailPath } from '../lib/trail';
 import { experience } from '../data/site';
 
-const SEEDS = [0, 4.6, 0.9, 5.4]; // one skyline for each stop; the first has the peak instead
+const SEEDS = [0, 4.6, 0.9, 5.4, 2.7]; // one skyline for each stop; the first has the peak instead
 
 // Measures the stops and leads the trail past each of them, on the side without text.
 const useTrail = (mountain) => {
