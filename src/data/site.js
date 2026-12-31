@@ -38,7 +38,7 @@ export const education = [
 // `story` is the text on the home page, `points` the text on the resume. Keep the facts in both the same.
 // A point can also be { text, pdf }: `pdf` is a sentence that only the printed PDF shows, not the resume page.
 // `photos` is optional: a caption and one or two photos from public/experience/. `src` is the full photo (1200x900), which
-// opens on a tap; `small` is a closer crop (720x540) for the print under the story.
+// opens on a tap; `small` is a closer crop (720x540) for the sign under the story.
 export const experience = [
   {
     kind: 'work',
