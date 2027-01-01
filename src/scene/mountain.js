@@ -1,4 +1,5 @@
 import { createGait } from '../motion/gait';
+import { isSideBySide, readingLine } from '../lib/climb';
 import { buildTerrain, trailAt } from './terrain';
 
 // Draws the mountain with plain WebGL and walks the hiker down it as the page scrolls.
@@ -6,8 +7,8 @@ import { buildTerrain, trailAt } from './terrain';
 const FIELD = Math.tan((36 / 2) * (Math.PI / 180));
 const FIRST_STOP = 0.2; // where on the trail the first and the last job stand, with the others evenly between
 const LAST_STOP = 0.96;
-// The same condition as the side by side layout in index.css.
-const SIDE_BY_SIDE = '(min-width: 800px), (min-width: 560px) and (max-height: 500px)';
+const WALK_IN = 0.05; // the hiker comes into view this much further up
+let terrain; // built once, for every time the climb opens
 const mix = (a, b, t) => a + (b - a) * t;
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -74,11 +75,12 @@ export const startMountain = (mountain, onLost) => {
   const texts = [...mountain.querySelectorAll('.stop-text')];
   const stops = texts.map((_, index) => mix(FIRST_STOP, LAST_STOP, index / Math.max(texts.length - 1, 1)));
   const site = mountain.closest('.site');
+  const scroller = mountain.closest('dialog');
 
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
   if (!gl) throw new Error('WebGL is not available');
   const program = createProgram(gl);
-  const { positions, colors, trailStart, heightAt } = buildTerrain();
+  const { positions, colors, trailStart, heightAt } = (terrain ??= buildTerrain());
   const count = positions.length / 3;
   gl.useProgram(program);
   [['position', positions], ['color', colors]].forEach(([name, data]) => {
@@ -104,28 +106,28 @@ export const startMountain = (mountain, onLost) => {
 
   const measure = () => {
     const box = stage.getBoundingClientRect();
-    const isWide = window.matchMedia(SIDE_BY_SIDE).matches;
+    const isWide = isSideBySide();
     size = { width: box.width, height: box.height, isWide };
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(box.width * ratio);
     canvas.height = Math.round(box.height * ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
 
-    const top = mountain.getBoundingClientRect().top + window.scrollY;
+    const top = mountain.getBoundingClientRect().top + scroller.scrollTop;
     // The hiker reaches a sign as its text reaches this line, and strolls on while it is read.
-    const line = isWide ? window.innerHeight * 0.32 : box.height + (window.innerHeight - box.height) * 0.25;
+    const line = readingLine(box.height);
     keys = [[top - window.innerHeight * 0.5, 0]];
     texts.forEach((text, index) => {
       const { top: from, bottom: to } = text.getBoundingClientRect();
-      const start = from + window.scrollY - line;
-      keys.push([start, stops[index] - 0.012], [Math.max(to + window.scrollY - line - 60, start + 1), stops[index] + 0.012]);
+      const start = from + scroller.scrollTop - line;
+      keys.push([start, stops[index] - 0.012], [Math.max(to + scroller.scrollTop - line - 60, start + 1), stops[index] + 0.012]);
     });
     // The walk ends at the last sign.
     keys.push([top + mountain.offsetHeight, LAST_STOP + 0.012]);
   };
 
   const target = () => {
-    const y = window.scrollY;
+    const y = scroller.scrollTop;
     const next = keys.findIndex(([at]) => at > y);
     if (next === 0) return 0;
     if (next === -1) return 1;
@@ -213,7 +215,7 @@ export const startMountain = (mountain, onLost) => {
   const tick = (time) => {
     frame = 0;
     const goal = target();
-    const before = place ?? goal;
+    const before = place ?? Math.max(goal - WALK_IN, 0);
     const elapsed = Math.min((time - lastTime) / 1000, 0.05);
     lastTime = time;
     place = Math.abs(goal - before) < 0.00005 ? goal : mix(before, goal, 1 - Math.exp(-elapsed * 6));
@@ -249,7 +251,7 @@ export const startMountain = (mountain, onLost) => {
   resize.observe(mountain);
   resize.observe(stage);
   mode.observe(site, { attributes: true, attributeFilter: ['class'] });
-  window.addEventListener('scroll', onScroll, { passive: true });
+  scroller.addEventListener('scroll', onScroll, { passive: true });
   canvas.addEventListener('webglcontextlost', onContextLost);
   stage.classList.add('is-ready');
 
@@ -258,7 +260,9 @@ export const startMountain = (mountain, onLost) => {
     visibility.disconnect();
     resize.disconnect();
     mode.disconnect();
-    window.removeEventListener('scroll', onScroll);
+    scroller.removeEventListener('scroll', onScroll);
     canvas.removeEventListener('webglcontextlost', onContextLost);
+    // Browsers allow only a few of these at a time, and the climb can open often.
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
   };
 };

@@ -29,12 +29,12 @@ const App = () => {
     const onScreen = new Set();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => (isIntersecting ? onScreen.add(target) : onScreen.delete(target)));
-      const section = [...onScreen].sort((a, b) => (a.contains(b) ? 1 : -1))[0];
+      const [section] = onScreen;
       if (!section) return;
       const style = getComputedStyle(section);
       document.documentElement.style.backgroundColor = style.getPropertyValue(section.matches('.hero') ? '--sky' : '--ground');
     }, { rootMargin: '-50% 0px' });
-    root.current.querySelectorAll('.hero, .band, .mountain').forEach((section) => observer.observe(section));
+    root.current.querySelectorAll('.hero, .band').forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [isDepth]);
 

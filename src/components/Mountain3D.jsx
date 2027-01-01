@@ -22,22 +22,15 @@ const Mountain3D = ({ onFail }) => {
   useEffect(() => {
     let stop;
     let isGone = false;
-    // Loads and builds the scene shortly before it comes into view.
-    const approach = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      approach.disconnect();
-      import('../scene/mountain')
-        .then(({ startMountain }) => {
-          if (!isGone) stop = startMountain(mountain.current, onFail);
-        })
-        .catch(() => {
-          if (!isGone) onFail();
-        });
-    }, { rootMargin: '150% 0px' });
-    approach.observe(mountain.current);
+    import('../scene/mountain')
+      .then(({ startMountain }) => {
+        if (!isGone) stop = startMountain(mountain.current, onFail);
+      })
+      .catch(() => {
+        if (!isGone) onFail();
+      });
     return () => {
       isGone = true;
-      approach.disconnect();
       stop?.();
     };
   }, [onFail]);
