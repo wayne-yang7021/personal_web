@@ -12,6 +12,24 @@ export const resume = {
   pdf: 'Tung-Wei-Yang-CV.pdf', // in public/, printed from the resume page (see CLAUDE.md)
 };
 
+// Shown as instant photos in About. The first is the large one; the second lies over its lower right corner.
+export const snapshots = [
+  {
+    src: 'wayne-lake.webp',
+    alt: 'Wayne in a black coat by a lake, looking to the side, with a pier and snowy mountains behind',
+    width: 960,
+    height: 1200,
+    caption: 'Switzerland',
+  },
+  {
+    src: 'wayne-alps.webp',
+    alt: 'Wayne from behind, looking at snowy mountains lit by the sunset',
+    width: 640,
+    height: 480,
+    caption: 'Outside of code',
+  },
+];
+
 // The logos come from the schools' own sites (December 2026) and are their trademarks. `isPlain` marks a one-color logo,
 // which turns white on a dark background.
 export const education = [

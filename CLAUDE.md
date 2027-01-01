@@ -11,9 +11,10 @@
 - 專案封面在 `public/projects/`，目前是暫用插圖；換照片時改 `site.js` 的 `cover`。
 - 專案與研究共用 `Gallery.jsx`（封面卡片加詳細頁）。新增研究就在 `site.js` 的 `research` 最前面加一筆，封面放 `public/research/`；只有一筆時卡片會占滿整列，兩筆以上排成跟專案一樣的格子。
 - Experience 在首頁是一座大山（`Massif.jsx`，由 `src/lib/massif.js` 產生 SVG），每段經歷一個路標；點路標才打開全螢幕的爬山頁（`Climb.jsx`，`<dialog>`），從那一段開始，可繼續捲到其他段。爬山頁捲動的是 dialog，不是 window。`site.js` 的 `experience` 由新到舊排列，山頂最新、山腳最舊，路標位置依數量自動分配。山路由 `src/lib/trail.js` 依各站位置計算，登山者（`Hiker.jsx`）的步伐在 `src/motion/gait.js`。支援 WebGL 時改顯示 3D 版（`Mountain3D.jsx`、`src/scene/`，原生 WebGL，不需套件）；Reduced Motion 或不支援時回到平面版（`FlatMountain.jsx`、`src/motion/walk.js`）。經歷的首頁文字是 `story`，履歷文字是 `points`；CHLab 放在 `research`，不在 `experience`。照片放 `public/experience/`，每張兩個檔案：完整版 1200×900 與近景裁切 `-small` 720×540（WebP，去除 EXIF），填入 `photos`；首頁由 `StopPhotos.jsx` 顯示成山上的路牌（最多兩張），點開看完整版；照片不調色，融入感靠路牌、山坡與樹。新增一站時，`ExperienceObject.jsx` 要有對應插圖，`index.css` 要補 `.stop.is-N` 的日間與深度兩組底色。
+- About 的照片是兩張拍立得，壓在標題下緣，資料在 `site.js` 的 `snapshots`（說明文字用手寫字型 Caveat）：第一筆是大張 `public/wayne-lake.webp`（960×1200），第二筆是疊在右下角的小張 `public/wayne-alps.webp`（640×480）。都去除 EXIF，保留原本背景與顏色。使用者試過去背加插畫山丘，覺得很怪，不要再改回去。
 - `PlacementFilm.jsx` 是 ADSPA 詳細頁裡的產品置入概念動畫（SVG 加 CSS 循環），不是研究系統的輸出，文案要維持這個說明。
 - 設計概念「景深」：頁面由遠到近，越往下越近。色彩 token 是 `src/index.css` 開頭的 CSS 變數，`.is-depth` 是同一組 token 的深度圖配色；新增顏色時兩組都要給值。
-- 字型自行託管於 `public/fonts/`（Big Shoulders Display 900、Hanken Grotesk，拉丁字元）。
+- 字型自行託管於 `public/fonts/`（Big Shoulders Display 900、Hanken Grotesk、只用在拍立得的 Caveat 600，拉丁字元）。
 - 捲動動畫集中在 `src/motion/ScrollMotion.jsx`（GSAP ScrollTrigger），首屏後才載入；載入失敗時頁面仍須完整可讀。
 - `notes` 為空時不顯示筆記。沒有真實內容的區塊不要放佔位文字。
 
