@@ -1,6 +1,6 @@
 import React from 'react';
 import Ridge from './Ridge';
-import { education, resume } from '../data/site';
+import { education, resume, snapshots } from '../data/site';
 
 const About = () => (
   <section id="about" className="band is-1">
@@ -9,7 +9,18 @@ const About = () => (
       <div className="split">
         <div className="about-side">
           <h2 className="approach">About</h2>
-          <img className="portrait" src="wayne-portrait.webp" alt="Wayne smiling on a bridge over a river, with snowy mountains in the distance" width="960" height="1200" loading="lazy" decoding="async" />
+          <div className="snapshots">
+            {snapshots.map((photo) => (
+              <figure key={photo.src} className="snapshot">
+                <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+            <p className="snapshot-note">
+              That’s me!
+              <svg viewBox="0 0 64 60" aria-hidden="true"><path d="M50 4C54 30 38 46 8 46M20 34L7 46l15 9" /></svg>
+            </p>
+          </div>
         </div>
         <div className="reading">
           <p className="lead">I’m Wayne, an Information Management graduate from National Taiwan University with a strong interest in AI and software engineering.</p>
