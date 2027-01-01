@@ -1,4 +1,5 @@
 import React from 'react';
+import Portrait from './Portrait';
 import Ridge from './Ridge';
 import { education, resume } from '../data/site';
 
@@ -7,7 +8,10 @@ const About = () => (
     <Ridge seed={1.3} />
     <div className="wrap">
       <div className="split">
-        <h2 className="approach">About</h2>
+        <div className="about-side">
+          <h2 className="approach">About</h2>
+          <Portrait />
+        </div>
         <div className="reading">
           <p className="lead">I’m Wayne, an Information Management graduate from National Taiwan University with a strong interest in AI and software engineering.</p>
           <p>Through internships and undergraduate research, I’ve worked on AI applications, full-stack development, and computer vision. I enjoy exploring new technologies, experimenting with ideas, and figuring out how to turn them into something people can actually use.</p>
