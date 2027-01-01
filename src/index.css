@@ -292,14 +292,14 @@ html {
   hyphenate-limit-chars: 5 2 2;
 }
 /* Instant photos lie over the foot of the title. The photos keep their own colors. */
-.snapshots { --paper: #fffaeb; --pen: #08262e; position: relative; width: 75%; max-width: 370px; margin: -0.75rem 0 12px 6px; }
+.snapshots { --paper: #fffaeb; --pen: #08262e; container-type: inline-size; position: relative; width: 75%; max-width: 370px; margin: -0.75rem 0 24px 6px; }
 .is-depth .snapshots { --paper: #fbeedd; --pen: #140b34; }
 .snapshot { padding: 4.5% 4.5% 0; background: var(--paper); color: var(--pen); box-shadow: 0 10px 24px rgb(8 38 46 / 0.2); transform: rotate(-4deg); }
 .snapshot img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 9; object-fit: cover; object-position: 50% 70%; }
-.snapshot figcaption { padding: 8px 4px 12px; font: 600 1.625rem/1.2 var(--hand); text-align: center; }
+.snapshot figcaption { padding: 8px 4px 12px; font: 600 1.25rem/1.2 var(--hand); font-size: clamp(1.125rem, 9.4cqw, 1.625rem); }
 .snapshot + .snapshot { position: absolute; right: -24%; bottom: -7%; width: 58%; transform: rotate(7deg); }
 .snapshot + .snapshot img { aspect-ratio: 4 / 3; }
-.snapshot + .snapshot figcaption { padding: 4px 4px 8px; font-size: 1.25rem; }
+.snapshot + .snapshot figcaption { padding: 4px 0 8px; font-size: clamp(0.95rem, 7.2cqw, 1.25rem); text-align: center; white-space: nowrap; }
 .band .snapshot-note { position: absolute; top: 17%; left: calc(100% + 14px); width: 2.5em; margin: 0; font: 600 1.5rem/0.95 var(--hand); transform: rotate(-5deg); }
 .snapshot-note svg { display: block; width: 46px; margin-top: 8px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 800px), (min-width: 560px) and (max-height: 500px) {
