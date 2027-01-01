@@ -1,8 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { trailXAt } from '../lib/trail';
-import { createGait } from './gait';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 // The iOS address bar changes the viewport height while scrolling; that is not a real resize.
@@ -60,37 +58,6 @@ const ScrollMotion = ({ scope }) => {
             scrollTrigger: { trigger: title.parentElement, start: 'top 100%', end: 'top 45%', scrub: 0.3 },
           });
         });
-
-        // In Experience a hiker walks the trail of the flat mountain; the 3D one moves by itself. The walker is sticky, so only its x follows the scroll here.
-        const walker = document.querySelector('.walker');
-        if (walker) {
-          const hiker = walker.querySelector('.hiker');
-          const step = createGait(hiker);
-          const setHiker = gsap.quickSetter(hiker, 'css');
-          let source;
-          let trail;
-          let lastY;
-          let facing = 1;
-
-          const walk = () => {
-            const { trail: current } = walker.parentElement.dataset;
-            if (current !== source) {
-              source = current;
-              trail = JSON.parse(current);
-            }
-            const y = walker.offsetTop;
-            const moved = lastY === undefined ? 0 : y - lastY;
-            lastY = y;
-            // Unhurried: about 200px a step pair, and never faster than that even in a quick scroll.
-            step(Math.min(Math.abs(moved) / 32, 0.13));
-            // Turns only at real bends, not at every small sway.
-            const ahead = Math.sign(moved || 1) * (trailXAt(trail, y + 50) - trailXAt(trail, y - 50));
-            if (Math.abs(ahead) > 16) facing = Math.sign(ahead);
-            const size = 0.75 + 0.55 * (y / trail.height); // nearer, so larger
-            setHiker({ x: trailXAt(trail, y), scaleX: facing * size, scaleY: size, visibility: 'visible' });
-          };
-          ScrollTrigger.create({ trigger: '.mountain', start: 'top bottom', end: 'bottom top', onUpdate: walk, onRefresh: walk });
-        }
 
         // Each nearer ridge rises over the section behind it.
         gsap.utils.toArray('.band > .edge').forEach((edge) => {

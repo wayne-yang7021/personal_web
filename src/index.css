@@ -311,10 +311,95 @@ html {
   .skills div { grid-template-columns: 3fr 9fr; gap: 48px; align-items: baseline; }
 }
 
-/* ---------- Experience ---------- */
+/* ---------- Experience: the whole mountain (src/lib/massif.js) ---------- */
 
-.experience { --peak: clamp(260px, 42vw, 640px); overflow: hidden; overflow: clip; }
-.band.experience-intro { padding: 0 0 12vh; }
+.site .experience {
+  --m0: #e4edb4; --m1: #cfe2a3; --m2: #b6d596; --m3: #9fc78c; --m4: #86ba87; --m5: #6ca981; --m6: #519579; --m7: #37806f;
+  --massif-hills: #c3da97; --massif-meadow: #5f9f7c; --massif-tree: #2b7d68; --massif-tree-shade: #1f6d64;
+  --trail: #fff8d8; --o-hot: #ff4a1c; --waymark: #08262e; --waymark-ink: #fff8d8;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+.site.is-depth .experience {
+  --m0: #2a0f5a; --m1: #43146a; --m2: #5c1a6e; --m3: #76206c; --m4: #8f2968; --m5: #a6325c; --m6: #bb3c4b; --m7: #cd4a3c;
+  --massif-hills: #24104f; --massif-meadow: #a6325c; --massif-tree: #f1711f; --massif-tree-shade: #d2433b;
+  --trail: #fcb13a; --o-hot: #f1711f; --waymark: #fcd27a; --waymark-ink: #140b34;
+}
+.experience-intro .lead { margin-bottom: 0; margin-top: 20px; }
+/* --h is the height of the mountain, and --middle its place across the page. */
+.massif { --h: 640px; --middle: 50%; position: relative; margin-top: 36px; height: calc(var(--h) + var(--edge) + 24px); }
+.massif > svg:first-child { position: absolute; top: 0; left: var(--middle); width: auto; height: var(--h); max-width: none; overflow: visible; transform: translateX(-50%); }
+.massif path { transition: fill var(--recolor), stroke var(--recolor); }
+.massif > svg:first-child > path[style] { stroke-width: 1; }
+.massif-hills { fill: var(--massif-hills); }
+.massif-meadow { fill: var(--massif-meadow); }
+.massif-trail { fill: var(--trail); }
+.massif-tree { fill: var(--massif-tree); }
+.massif-tree-shade { fill: var(--massif-tree-shade); }
+.massif-post { fill: var(--waymark); }
+.massif .flag { position: absolute; top: calc(var(--h) * 0.06 - 52px); left: var(--middle); width: 36px; height: 54px; margin-left: -18px; }
+.massif .flag .pole { fill: var(--waymark); }
+.massif li { position: absolute; top: calc(var(--y) * var(--h)); left: calc(var(--middle) + var(--x) * var(--h)); transform: translate(-50%, -100%); }
+.waymark {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: min(270px, calc(100vw - 2 * 0.116 * var(--h) - 16px));
+  min-height: 48px;
+  padding: 9px 22px 10px 12px;
+  background: var(--waymark);
+  color: var(--waymark-ink);
+  text-align: left;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%);
+  transition: transform 140ms var(--ease-out), background-color var(--recolor), color var(--recolor);
+}
+.waymark-name { font: 900 1.375rem/0.98 var(--display); text-wrap: balance; }
+.waymark-role { font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+.massif li:nth-child(even) .waymark { padding: 9px 12px 10px 22px; clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%); }
+@media (max-width: 359px) {
+  .waymark-role { display: none; }
+}
+.waymark:active { transform: scale(0.97); }
+.waymark:focus-visible { outline-offset: -5px; outline-color: var(--waymark-ink); }
+@media (min-width: 1000px) {
+  .massif { --h: clamp(680px, 54vw, 860px); --middle: 64%; margin-top: 0; }
+  .experience-intro { position: absolute; z-index: 1; top: 0; left: 6%; width: 36%; }
+  .waymark, .massif li:nth-child(even) .waymark { max-width: 330px; padding-top: 12px; padding-bottom: 13px; }
+  .waymark-name { font-size: 1.75rem; }
+  .waymark-role { font-size: 1rem; }
+}
+@media (min-width: 560px) and (max-height: 500px) {
+  .massif { --h: 530px; --middle: 66%; margin-top: 0; }
+  .experience-intro { position: absolute; z-index: 1; top: 0; left: 6%; width: 32%; }
+  .experience-intro .lead { margin-top: 12px; font-size: 1.1875rem; }
+  .waymark, .massif li:nth-child(even) .waymark { max-width: 250px; padding-top: 7px; padding-bottom: 8px; }
+  .waymark-name { font-size: 1.25rem; }
+  .waymark-role { font-size: 0.8125rem; }
+}
+
+/* ---------- Experience: the climb ---------- */
+
+.climb {
+  --peak: clamp(260px, 42vw, 640px);
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: #b4d293;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.is-depth .climb { background: #2d0f5c; }
+.climb[open] { animation: appear 240ms var(--ease-out); }
+.climb .project-close { z-index: 3; }
+@keyframes appear { from { opacity: 0; } }
+html:has(.climb[open]) { overflow: hidden; background-color: #b4d293 !important; }
+html:has(.is-depth .climb[open]) { background-color: #2d0f5c !important; }
 .mountain { position: relative; color: var(--ink); background: linear-gradient(#dbe8a2, #dbe8a2) 0 0 / 100% calc(var(--peak) + 1px) no-repeat; transition: color var(--recolor); }
 .is-depth .mountain { background-image: linear-gradient(#140b34, #140b34); }
 .peak { display: block; width: 100%; height: calc(var(--peak) + 1px); margin-bottom: -1px; max-width: none; fill: var(--ground); }
