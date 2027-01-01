@@ -14,7 +14,7 @@ const Experience = () => {
     <section id="experience" className="band is-1 experience">
       <div className="wrap experience-intro">
         <h2 className="approach">Experience</h2>
-        <p className="lead">The summit is my most recent work. Pick a sign to walk that part of the trail.</p>
+        <p className="lead">The summit is my most recent work. Tap a sign to see what I did there.</p>
       </div>
       <Massif onPick={open} />
       {start !== null && <Climb start={start} onClose={close} />}

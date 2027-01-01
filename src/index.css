@@ -340,40 +340,57 @@ html {
 .massif-post { fill: var(--waymark); }
 .massif .flag { position: absolute; top: calc(var(--h) * 0.06 - 52px); left: var(--middle); width: 36px; height: 54px; margin-left: -18px; }
 .massif .flag .pole { fill: var(--waymark); }
-.massif li { position: absolute; top: calc(var(--y) * var(--h)); left: calc(var(--middle) + var(--x) * var(--h)); transform: translate(-50%, -100%); }
+.massif li { position: absolute; top: calc(var(--y) * var(--h)); left: calc(var(--middle) + var(--x) * var(--h)); transform: translate(-54%, -100%); filter: drop-shadow(0 4px 0 rgb(8 38 46 / 0.32)); }
+.massif li:nth-child(even) { transform: translate(-46%, -100%); }
+.massif ol { position: absolute; inset: 0 0 auto; height: var(--h); }
 .waymark {
+  --tip: 34px;
+  position: relative;
   display: grid;
   gap: 2px;
   width: max-content;
-  max-width: min(270px, calc(100vw - 2 * 0.116 * var(--h) - 16px));
+  max-width: min(270px, calc((50vw - 0.116 * var(--h) - 6px) / 0.46));
   min-height: 48px;
-  padding: 9px 22px 10px 12px;
+  padding: 9px calc(var(--tip) + 8px) 10px 12px;
   background: var(--waymark);
   color: var(--waymark-ink);
   text-align: left;
+  transform-origin: 50% 100%;
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%);
   transition: transform 140ms var(--ease-out), background-color var(--recolor), color var(--recolor);
 }
 .waymark-name { font: 900 1.375rem/0.98 var(--display); text-wrap: balance; }
 .waymark-role { font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-wrap: balance; }
-.massif li:nth-child(even) .waymark { padding: 9px 12px 10px 22px; clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%); }
+.massif li:nth-child(even) .waymark { padding: 9px 12px 10px calc(var(--tip) + 8px); clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%); }
 @media (max-width: 359px) {
   .waymark-role { display: none; }
 }
-.waymark:active { transform: scale(0.97); }
+/* The end of a sign has the color of the buttons. */
+.waymark-tip { position: absolute; top: 0; right: 0; bottom: 0; display: grid; place-items: center; width: var(--tip); background: var(--button); transition: background-color var(--recolor); }
+.massif li:nth-child(even) .waymark-tip { right: auto; left: 0; transform: scaleX(-1); }
+.waymark-tip svg { width: 10px; height: 17px; margin-right: 4px; fill: none; stroke: var(--button-ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.waymark:active { transform: translateY(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-seen .waymark { animation: swing 700ms var(--ease-out) calc(var(--order) * 80ms) backwards; }
+}
+@keyframes swing {
+  25% { transform: rotate(-4deg); }
+  55% { transform: rotate(2.5deg); }
+  80% { transform: rotate(-1deg); }
+}
 .waymark:focus-visible { outline-offset: -5px; outline-color: var(--waymark-ink); }
 @media (min-width: 1000px) {
   .massif { --h: clamp(680px, 54vw, 860px); --middle: 64%; margin-top: 0; }
   .experience-intro { position: absolute; z-index: 1; top: 0; left: 6%; width: 36%; }
-  .waymark, .massif li:nth-child(even) .waymark { max-width: 330px; padding-top: 12px; padding-bottom: 13px; }
+  .waymark, .massif li:nth-child(even) .waymark { max-width: 370px; padding-top: 12px; padding-bottom: 13px; }
   .waymark-name { font-size: 1.75rem; }
   .waymark-role { font-size: 1rem; }
 }
 @media (min-width: 560px) and (max-height: 500px) {
-  .massif { --h: 530px; --middle: 66%; margin-top: 0; }
+  .massif { --h: 590px; --middle: 66%; margin-top: 0; }
   .experience-intro { position: absolute; z-index: 1; top: 0; left: 6%; width: 32%; }
   .experience-intro .lead { margin-top: 12px; font-size: 1.1875rem; }
-  .waymark, .massif li:nth-child(even) .waymark { max-width: 250px; padding-top: 7px; padding-bottom: 8px; }
+  .waymark, .massif li:nth-child(even) .waymark { max-width: 290px; padding-top: 7px; padding-bottom: 8px; }
   .waymark-name { font-size: 1.25rem; }
   .waymark-role { font-size: 0.8125rem; }
 }
