@@ -1,5 +1,4 @@
 import React from 'react';
-import Portrait from './Portrait';
 import Ridge from './Ridge';
 import { education, resume } from '../data/site';
 
@@ -10,7 +9,7 @@ const About = () => (
       <div className="split">
         <div className="about-side">
           <h2 className="approach">About</h2>
-          <Portrait />
+          <img className="portrait" src="wayne-portrait.webp" alt="Wayne smiling on a bridge over a river, with snowy mountains in the distance" width="960" height="1200" loading="lazy" decoding="async" />
         </div>
         <div className="reading">
           <p className="lead">I’m Wayne, an Information Management graduate from National Taiwan University with a strong interest in AI and software engineering.</p>
